@@ -1,5 +1,13 @@
 # Relatório de validação
 
+## Versão animada
+
+Em 12 de dezembro de 2026, o código de `a2be53c` passou no ESLint, TypeScript e build de produção. O Playwright concluiu **19 de 19 testes** em 48 segundos, incluindo as oito larguras da matriz abaixo. Três testes adicionais verificam o avanço automático, a pausa com retomada e o modo de movimento reduzido. A capa passa à próxima cena após sete segundos em primeiro plano. Também foi conferida a visibilidade dos controles em 320 × 640.
+
+No build local com VERCEL_ENV de produção e VERCEL_PROJECT_PRODUCTION_URL igual a sitiodomarquin.vercel.app, o canonical e o sitemap apontaram para o domínio público. As pontuações de Lighthouse e as imagens da seção seguinte registram a primeira versão e antecedem as novas animações.
+
+## Validação anterior
+
 12 de dezembro de 2026 · Aplicação em `d074261` · Branch `feat/premium-website`
 
 [Desktop](preview/capa-1440.webp) · [Celular](preview/capa-390.webp) · [Página completa em desktop](preview/pagina-1440.webp) · [Página completa em celular](preview/pagina-390.webp)
