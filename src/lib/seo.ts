@@ -1,0 +1,82 @@
+import type { Metadata } from "next";
+import { site } from "@/config/site";
+
+function publicOrigin(value?: string) {
+  if (!value || !URL.canParse(value)) return;
+  const url = new URL(value);
+  if (
+    url.protocol !== "https:" ||
+    url.username ||
+    url.password ||
+    url.pathname !== "/" ||
+    url.search ||
+    url.hash ||
+    !url.hostname.includes(".") ||
+    url.hostname === "127.0.0.1"
+  )
+    return;
+  return url.origin;
+}
+
+export const siteUrl = publicOrigin(process.env.NEXT_PUBLIC_SITE_URL);
+export const indexable =
+  !!siteUrl &&
+  process.env.NODE_ENV === "production" &&
+  (process.env.VERCEL_ENV
+    ? process.env.VERCEL_ENV === "production"
+    : process.env.ALLOW_INDEXING === "true");
+
+const base = new URL(
+  siteUrl ??
+    (process.env.VERCEL_URL
+      ? `https://${process.env.VERCEL_URL}`
+      : "http://localhost:3000"),
+);
+const title = `${site.name} | Lazer em ${site.city}, ${site.state}`;
+const images = [{ url: new URL("/social.png", base), alt: site.name }];
+
+export function pageMetadata(
+  title: string,
+  description: string,
+  path: string,
+): Metadata {
+  const url = siteUrl ? new URL(path, siteUrl) : undefined;
+  return {
+    title,
+    description,
+    ...(url && { alternates: { canonical: url } }),
+    openGraph: {
+      title,
+      description,
+      images,
+      url,
+      type: "website",
+      siteName: site.name,
+      locale: "pt_BR",
+    },
+    twitter: { card: "summary_large_image", title, description, images },
+  };
+}
+
+export const metadata: Metadata = {
+  metadataBase: base,
+  ...pageMetadata(title, site.description, "/"),
+  robots: { index: indexable, follow: indexable },
+  verification: { google: process.env.GOOGLE_SITE_VERIFICATION || undefined },
+};
+
+export const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  name: site.name,
+  description: site.description,
+  url: siteUrl,
+  image: siteUrl && `${siteUrl}/social.png`,
+  sameAs: [site.instagram, site.facebook],
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: site.city,
+    addressRegion: site.state,
+    addressCountry: "BR",
+  },
+};
