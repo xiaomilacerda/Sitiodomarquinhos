@@ -1,5 +1,11 @@
 "use client";
-import { useState, useRef, useEffect, type PointerEvent } from "react";
+import {
+  useState,
+  useRef,
+  useEffect,
+  type CSSProperties,
+  type PointerEvent,
+} from "react";
 import {
   ArrowDown,
   ArrowLeft,
@@ -14,6 +20,8 @@ import Surface from "../animations/Surface";
 import Pause from "../ui/Pause";
 import { useMotion } from "@/hooks/useMotion";
 import MediaFrame from "../ui/MediaFrame";
+
+const sceneDuration = 7000;
 
 function ripple(e: PointerEvent<HTMLElement>) {
   if (
@@ -75,7 +83,7 @@ export default function Hero() {
     const report = () => setVisible(intersects && !document.hidden);
     const observer = new IntersectionObserver(
       ([entry]) => {
-        intersects = entry.intersectionRatio > 0.23;
+        intersects = entry.intersectionRatio >= 0.24;
         report();
       },
       { threshold: [0, 0.24] },
@@ -89,7 +97,10 @@ export default function Hero() {
   }, []);
   useEffect(() => {
     if (!auto) return;
-    const timer = setTimeout(() => setIndex((v) => (v + 1) % length), 7000);
+    const timer = setTimeout(
+      () => setIndex((v) => (v + 1) % length),
+      sceneDuration,
+    );
     return () => clearTimeout(timer);
   }, [auto, length, index]);
   function parallax(e: PointerEvent<HTMLElement>) {
@@ -109,6 +120,8 @@ export default function Hero() {
       {...swipe}
       ref={root}
       data-scene={index + 1}
+      data-sleeping={(motion !== "initial" && !visible) || undefined}
+      style={{ "--scene-duration": sceneDuration + "ms" } as CSSProperties}
       onPointerMove={parallax}
       onPointerDown={ripple}
       onPointerLeave={(e) => {

@@ -18,7 +18,14 @@ function publicOrigin(value?: string) {
   return url.origin;
 }
 
-export const siteUrl = publicOrigin(process.env.NEXT_PUBLIC_SITE_URL);
+// A Vercel fornece o domínio estável separadamente da URL efêmera do deploy.
+const productionHost = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+export const siteUrl = publicOrigin(
+  process.env.NEXT_PUBLIC_SITE_URL ||
+    (process.env.VERCEL_ENV === "production" && productionHost
+      ? `https://${productionHost}`
+      : undefined),
+);
 export const indexable =
   !!siteUrl &&
   process.env.NODE_ENV === "production" &&

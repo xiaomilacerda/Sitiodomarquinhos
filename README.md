@@ -6,10 +6,10 @@ Site em português para planejar um dia em família em Gravataí, RS. A direçã
 
 ## Começar
 
-Use Node.js 24 e npm. O projeto aceita Node a partir de 22.14. No terminal, execute os comandos abaixo. Após a integração do pull request, a branch principal também terá a aplicação.
+Use Node.js 24 e npm. O projeto aceita Node a partir de 22.14. No terminal, execute os comandos abaixo. A branch main contém a versão para publicação.
 
 ```sh
-git clone --branch feat/premium-website https://github.com/xiaomilacerda/Sitiodomarquinhos.git
+git clone --branch main https://github.com/xiaomilacerda/Sitiodomarquinhos.git
 cd Sitiodomarquinhos
 npm ci
 cp .env.example .env.local
@@ -22,7 +22,7 @@ Abra [localhost:3000](http://localhost:3000). Em desenvolvimento, uma legenda pe
 
 - **Next.js App Router, React, TypeScript e Tailwind CSS.** A página e a maior parte das seções são renderizadas no servidor. A tipografia Plus Jakarta Sans usa Next Font com arquivo local instalado pelo Fontsource.
 - **Interface.** `src/components/layout` contém a navegação e o rodapé. `sections` reúne capa, experiências, galeria e visita. `ui` concentra mídia, marca, consentimento e contato. As folhas de estilo ficam em `src/styles`.
-- **Movimento.** A capa usa CSS, reflexos, uma boia em camada independente e ondulações ao mover o ponteiro. O módulo `animations/Motion.tsx` carrega GSAP e ScrollTrigger ao se aproximar das experiências. A rolagem é nativa. A galeria usa encaixe horizontal, teclado, botão de ampliação e gestos em `src/hooks/useSwipe.ts`. O site respeita a preferência de movimento reduzido e oferece pausa no rodapé.
+- **Movimento.** A capa alterna três cartazes a cada sete segundos. O elemento canvas anima reflexos sobre a água, com uma boia em camada independente e ondulações ao toque ou ao mover o ponteiro. O controle de pausa fica junto às setas. A animação automática para quando a capa sai de vista ou a aba fica oculta. O módulo `animations/Motion.tsx` carrega GSAP e ScrollTrigger ao se aproximar das experiências. A rolagem é nativa. A galeria usa encaixe horizontal, teclado, botão de ampliação e gestos em `src/hooks/useSwipe.ts`. O site respeita a preferência de movimento reduzido e oferece pausa no rodapé.
 - **Rotas.** A página principal é `/`. O aviso de privacidade fica em `/privacidade`. Metadados, dados estruturados e decisões de indexação estão em `src/lib/seo.ts` e nos arquivos de rota do Next em `src/app`.
 
 ## Configuração
@@ -37,7 +37,7 @@ Use `.env.local` no ambiente de trabalho e as variáveis do projeto na hospedage
 | `GOOGLE_SITE_VERIFICATION` | Valor do atributo content da meta de verificação da propriedade de prefixo de URL. |
 | `ALLOW_INDEXING` | Fora da Vercel, use true apenas no build público autorizado e com domínio válido. Na Vercel, a decisão usa VERCEL_ENV. |
 
-Sem URL válida ou em desenvolvimento e previews, a página envia noindex e o robots bloqueia rastreamento. A produção na Vercel requer que VERCEL_ENV esteja disponível no build. Sem domínio configurado, o sitemap não anuncia URLs.
+Sem URL válida ou em desenvolvimento e previews, a página envia noindex e o robots bloqueia rastreamento. A produção na Vercel requer que VERCEL_ENV esteja disponível no build. Na ausência de NEXT_PUBLIC_SITE_URL, o build de produção usa VERCEL_PROJECT_PRODUCTION_URL. Sem uma origem válida, o sitemap não anuncia URLs.
 
 ### Informações comerciais e fotos
 

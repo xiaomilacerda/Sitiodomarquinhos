@@ -33,7 +33,7 @@ export default function MediaFrame({
       style={style}
       src={item.src}
       loading={priority ? "eager" : "lazy"}
-      fetchPriority={priority ? "high" : "auto"}
+      fetchPriority={priority ? "high" : hero ? "low" : "auto"}
     />
   );
   return (
