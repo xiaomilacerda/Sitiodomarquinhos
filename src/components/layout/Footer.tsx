@@ -1,0 +1,60 @@
+import Pause from "../ui/Pause";
+import { ArrowUp, ArrowUpRight, MessageCircle } from "lucide-react";
+import Link from "next/link";
+import { site, navigation } from "@/config/site";
+import { whatsappAvailable } from "@/lib/contact";
+import Brand from "../ui/Brand";
+import { AnalyticsPreferences } from "../ui/Consent";
+import Contact from "../ui/Contact";
+
+export default function Footer() {
+  return (
+    <footer>
+      <div className="wrap">
+        <div className="foot-top">
+          <Brand />
+          <nav aria-label="Rodapé">
+            {navigation.slice(1).map(([id, label]) => (
+              <a key={id} href={"#" + id}>
+                {label}
+              </a>
+            ))}
+            <a href="#eventos">Eventos</a>
+          </nav>
+          <div className="socials">
+            <a href={site.instagram}>
+              Instagram <ArrowUpRight size={16} />
+            </a>
+            <a href={site.facebook}>
+              Facebook <ArrowUpRight size={16} />
+            </a>
+            {whatsappAvailable && (
+              <Contact source="rodape" intent="general">
+                WhatsApp <ArrowUpRight size={16} />
+              </Contact>
+            )}
+          </div>
+          <a className="round" href="#inicio" aria-label="Voltar ao início">
+            <ArrowUp />
+          </a>
+        </div>
+        <div className="foot-base">
+          <span>© {site.name} · Gravataí, RS</span>
+          <Pause />
+          <Link href="/privacidade">Política de privacidade</Link>
+          <AnalyticsPreferences />
+        </div>
+      </div>
+      {whatsappAvailable && (
+        <Contact
+          source="flutuante"
+          intent="general"
+          className="floating"
+          aria-label="Falar no WhatsApp"
+        >
+          <MessageCircle size={26} />
+        </Contact>
+      )}
+    </footer>
+  );
+}

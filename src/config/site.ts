@@ -1,49 +1,108 @@
 // Mídia editorial de campanha. Só use "photo" para acervo real e licenciado.
 export type Media = {
-  src:string; alt:string; kind:'poster'|'photo'; position?:string; mobileSrc?:string;
-}
-export type GalleryItem = Media & { category:string; title:string };
-export type Location = {address:string; route:string; embed:string};
-export type Review = {text:string; author:string; source:string; date:string};
-export type Feature = {title:string; description:string; image:Media};
+  src: string;
+  alt: string;
+  kind: "poster" | "photo";
+  position?: string;
+  mobileSrc?: string;
+};
+export type GalleryItem = Media & { category: string; title: string };
+export type Location = { address: string; route: string; embed: string };
+export type Review = {
+  text: string;
+  author: string;
+  source: string;
+  date: string;
+};
+export type Feature = { title: string; description: string; image: Media };
 
-const summer:Media = {kind:'poster',src:'/images/hero/cartaz-0.webp',alt:'Ilustração de um sol dourado sobre a água azul entre palmeiras.',position:'74% 50%'};
-const green:Media = {kind:'poster',src:'/images/hero/cartaz-1.webp',alt:'Ilustração de um tucano de bico amarelo entre folhagens.',position:'79% 50%'};
-const dusk:Media = {kind:'poster',src:'/images/hero/cartaz-2.webp',alt:'Ilustração do entardecer em tons de coral e dourado.',position:'74% 50%'};
-const water:Media = {kind:'poster',src:'/images/piscinas/mergulho.webp',alt:'Ilustração de uma boia listrada sobre a água iluminada pelo sol.',position:'79% 50%'};
-const picnic:Media = {kind:'poster',src:'/images/churrasqueiras/almoco.svg',alt:'Ilustração de um churrasco ao ar livre.'};
+const summer: Media = {
+  kind: "poster",
+  src: "/images/hero/cartaz-0.webp",
+  alt: "Ilustração de um sol dourado sobre a água azul entre palmeiras.",
+  position: "74% 50%",
+};
+const green: Media = {
+  kind: "poster",
+  src: "/images/hero/cartaz-1.webp",
+  alt: "Ilustração de um tucano de bico amarelo entre folhagens.",
+  position: "79% 50%",
+};
+const dusk: Media = {
+  kind: "poster",
+  src: "/images/hero/cartaz-2.webp",
+  alt: "Ilustração do entardecer em tons de coral e dourado.",
+  position: "74% 50%",
+};
+const water: Media = {
+  kind: "poster",
+  src: "/images/piscinas/mergulho.webp",
+  alt: "Ilustração de uma boia listrada sobre a água iluminada pelo sol.",
+  position: "79% 50%",
+};
+const picnic: Media = {
+  kind: "poster",
+  src: "/images/churrasqueiras/almoco.svg",
+  alt: "Ilustração de um churrasco ao ar livre.",
+};
 
 export const site = {
- name:'Sítio do Marquinhos',
- city:'Gravataí',state:'RS',
- description:'Piscinas para adultos e crianças, churrasqueiras e lazer em família em Gravataí, na região metropolitana de Porto Alegre. Planeje sua visita ao Sítio do Marquinhos.',
- instagram:'https://www.instagram.com/sitiodomarquinhosgravatai/',
- facebook:'https://www.facebook.com/SitiodoMarquinhos1/',
- mapsSearch:'https://www.google.com/maps/search/?api=1&query=S%C3%ADtio%20do%20Marquinhos%2C%20Gravata%C3%AD%2C%20RS',
- location:null as Location | null,
- hours:'Todos os dias, das 8h às 19h',
- parking:'Estacionamento gratuito',
- tickets:null as string|null, payment:null as string|null,
- pools:'Piscinas para adultos e crianças', slides:null as string|null,
- barbecue:'Churrasqueiras',
- nature:null as Feature|null, sports:null as Feature|null,
- events:{details:null as string|null},
- reviews:[] as Review[],
- hero:[summer,green,dusk] as [Media,...Media[]],
- welcome:green, dive:water, lunch:picnic, invitation:dusk,
- gallery:[
-  {...water,category:'Água',title:'Primeiro mergulho'},
-  {...green,category:'Natureza',title:'Entre as folhas'},
-  {...picnic,category:'Encontros',title:'Hora do churrasco'},
-  {...summer,category:'Água',title:'Reflexos de verão'},
-  {...dusk,category:'Natureza',title:'Fim de tarde'},
- ] as GalleryItem[],
- validation:{
-  checked:'2026-12-12',
-  officialProfile:['hours','parking','pools','barbecue'],
-  pending:['temporada','whatsapp','location','tickets','payment','slides','nature','sports','events','reviews','media'],
- },
+  name: "Sítio do Marquinhos",
+  city: "Gravataí",
+  state: "RS",
+  description:
+    "Piscinas para adultos e crianças, churrasqueiras e lazer em família em Gravataí, na região metropolitana de Porto Alegre. Planeje sua visita ao Sítio do Marquinhos.",
+  instagram: "https://www.instagram.com/sitiodomarquinhosgravatai/",
+  facebook: "https://www.facebook.com/SitiodoMarquinhos1/",
+  mapsSearch:
+    "https://www.google.com/maps/search/?api=1&query=S%C3%ADtio%20do%20Marquinhos%2C%20Gravata%C3%AD%2C%20RS",
+  location: null as Location | null,
+  hours: "Todos os dias, das 8h às 19h",
+  parking: "Estacionamento gratuito",
+  tickets: null as string | null,
+  payment: null as string | null,
+  pools: "Piscinas para adultos e crianças",
+  slides: null as string | null,
+  barbecue: "Churrasqueiras",
+  nature: null as Feature | null,
+  sports: null as Feature | null,
+  events: { details: null as string | null },
+  reviews: [] as Review[],
+  hero: [summer, green, dusk] as [Media, ...Media[]],
+  welcome: green,
+  dive: water,
+  lunch: picnic,
+  invitation: dusk,
+  gallery: [
+    { ...water, category: "Água", title: "Primeiro mergulho" },
+    { ...green, category: "Natureza", title: "Entre as folhas" },
+    { ...picnic, category: "Encontros", title: "Hora do churrasco" },
+    { ...summer, category: "Água", title: "Reflexos de verão" },
+    { ...dusk, category: "Natureza", title: "Fim de tarde" },
+  ] as GalleryItem[],
+  validation: {
+    checked: "2026-12-12",
+    officialProfile: ["hours", "parking", "pools", "barbecue"],
+    pending: [
+      "temporada",
+      "whatsapp",
+      "location",
+      "tickets",
+      "payment",
+      "slides",
+      "nature",
+      "sports",
+      "events",
+      "reviews",
+      "media",
+    ],
+  },
 };
-export const navigation=[
- ['inicio','Início'],['sitio','O Sítio'],['experiencias','Experiências'],['galeria','Galeria'],['visita','Ingressos'],['localizacao','Como chegar']
+export const navigation = [
+  ["inicio", "Início"],
+  ["sitio", "O Sítio"],
+  ["experiencias", "Experiências"],
+  ["galeria", "Galeria"],
+  ["visita", "Ingressos"],
+  ["localizacao", "Como chegar"],
 ];
