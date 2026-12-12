@@ -1,5 +1,5 @@
 "use client";
-import { useState, type PointerEvent } from "react";
+import { useState, useRef, useEffect, type PointerEvent } from "react";
 import {
   ArrowDown,
   ArrowLeft,
@@ -10,24 +10,30 @@ import {
 import Image from "next/image";
 import { site } from "@/config/site";
 import { useSwipe } from "@/hooks/useSwipe";
+import Surface from "../animations/Surface";
+import Pause from "../ui/Pause";
+import { useMotion } from "@/hooks/useMotion";
 import MediaFrame from "../ui/MediaFrame";
 
 function ripple(e: PointerEvent<HTMLElement>) {
   if (
     document.body.classList.contains("still") ||
-    e.pointerType !== "mouse" ||
+    (e.pointerType !== "mouse" && e.type !== "pointerdown") ||
     matchMedia("(prefers-reduced-motion: reduce)").matches
   )
     return;
   const target = e.currentTarget,
     rect = target.getBoundingClientRect();
   if (
-    e.clientY - rect.top < rect.height * 0.59 ||
+    e.clientY <
+      (target.querySelector(".poster.active .sunlight")?.getBoundingClientRect()
+        .top ?? Infinity) ||
     (e.target instanceof Element && e.target.closest("button,a"))
   )
     return;
   const prev = target.lastElementChild;
   if (
+    e.type !== "pointerdown" &&
     prev instanceof HTMLElement &&
     prev.classList.contains("ripple") &&
     Math.abs(e.clientX - prev.offsetLeft) < 85
@@ -38,7 +44,15 @@ function ripple(e: PointerEvent<HTMLElement>) {
   circle.className = "ripple";
   circle.style.left = e.clientX + "px";
   circle.style.top = e.clientY - rect.top + "px";
-  circle.onanimationend = () => circle.remove();
+  circle.onanimationend = circle.onanimationcancel = () => circle.remove();
+  if (e.type === "pointerdown") {
+    for (let i = 0; i < 10; i++) {
+      const drop = document.createElement("b");
+      drop.style.setProperty("--x", (Math.random() - 0.5) * 156 + "px");
+      drop.style.setProperty("--y", -Math.random() * 58 - 15 + "px");
+      circle.appendChild(drop);
+    }
+  }
   target.appendChild(circle);
 }
 const pad = (i: number) => String(i).padStart(2, "0");
@@ -48,59 +62,128 @@ export default function Hero() {
   const change = (delta: number) =>
     setIndex((old) => (old + delta + length) % length);
   const swipe = useSwipe(change);
-  const item = site.hero[index];
+  const root = useRef<HTMLElement>(null);
+  const motion = useMotion();
+  const [visible, setVisible] = useState(false);
+  const [manual, setManual] = useState(false);
+  const playing = motion === "playing" && visible;
+  const auto = playing && !manual && length > 1;
+  useEffect(() => {
+    const node = root.current;
+    if (!node) return;
+    let intersects = false;
+    const report = () => setVisible(intersects && !document.hidden);
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        intersects = entry.intersectionRatio > 0.23;
+        report();
+      },
+      { threshold: [0, 0.24] },
+    );
+    observer.observe(node);
+    document.addEventListener("visibilitychange", report);
+    return () => {
+      observer.disconnect();
+      document.removeEventListener("visibilitychange", report);
+    };
+  }, []);
+  useEffect(() => {
+    if (!auto) return;
+    const timer = setTimeout(() => setIndex((v) => (v + 1) % length), 7000);
+    return () => clearTimeout(timer);
+  }, [auto, length, index]);
+  function parallax(e: PointerEvent<HTMLElement>) {
+    if (!playing || e.pointerType !== "mouse") return;
+    const el = e.currentTarget;
+    el.style.setProperty("--lean", (e.clientX / innerWidth - 0.5) * -27 + "px");
+    el.style.setProperty(
+      "--tilt",
+      (e.clientY / innerHeight - 0.5) * -14 + "px",
+    );
+    ripple(e);
+  }
   return (
     <section
       id="inicio"
       aria-label="Verão no Sítio"
       {...swipe}
-      onPointerMove={ripple}
+      ref={root}
+      data-scene={index + 1}
+      onPointerMove={parallax}
+      onPointerDown={ripple}
+      onPointerLeave={(e) => {
+        e.currentTarget.style.removeProperty("--lean");
+        e.currentTarget.style.removeProperty("--tilt");
+      }}
     >
-      <div className="poster" key={item.src}>
-        <div className="scene">
-          <MediaFrame item={item} sizes="100vw" hero priority />
-          {item.src === "/images/hero/cartaz-0.webp" && (
-            <div className="float-ring" aria-hidden>
-              <Image
-                src="/images/hero/boia.webp"
-                fill
-                sizes="(max-width: 640px) 73vw, 35vw"
-                alt=""
-                loading="eager"
-                quality={90}
-              />
-            </div>
-          )}
-          {item.kind === "poster" && (
-            <svg viewBox="0 0 710 196" className="ripples" aria-hidden>
-              <g
-                fill="none"
-                stroke="#e3fff4"
-                strokeWidth="2.3"
-                strokeLinecap="round"
-              >
-                <path d="M91 85q65 7 122 0t71 0m252 86q31 3 69 -1t51 -1" />
-                <path d="M396 180q34 3 72 0t73 -1m-428 -91q29 4 54 0M493 22q45 1 94 -3" />
-                <path d="M0 39q41 3 68 0t98 -1m40 103q12 2 40 0t56 -1m281 -67q46 1 78 -2" />
-              </g>
-            </svg>
-          )}
-          {item.kind === "poster" && (
-            <div className="gleam" aria-hidden>
-              {Array.from({ length: 12 }, (_, i) => (
-                <i
-                  key={i}
-                  style={{
-                    top: ((i * 37) % 93) + "%",
-                    left: ((i * 41) % 97) + "%",
-                    animationDelay: -i * 0.53 + "s",
-                  }}
+      {site.hero.map((item, i) => (
+        <div
+          className={i === index ? "poster active" : "poster"}
+          key={item.src}
+          aria-hidden={i !== index}
+          data-toucan={item.src === "/images/hero/cartaz-1.webp" || undefined}
+        >
+          <div className="scene">
+            <MediaFrame item={item} sizes="100vw" hero priority={i === 0} />
+            {item.kind === "poster" && (
+              <>
+                <Surface running={playing && i === index} />
+                <div className="flock" aria-hidden>
+                  {[0, 1, 2].map((n) => (
+                    <svg key={n} viewBox="0 0 52 18">
+                      <path
+                        d="M0 2Q12 -2 26 10Q39 -2 52 2Q35 4 26 15Q12 3 0 2Z"
+                        fill="currentColor"
+                      />
+                    </svg>
+                  ))}
+                </div>
+              </>
+            )}
+            {item.src === "/images/hero/cartaz-0.webp" && (
+              <div className="float-ring" aria-hidden>
+                <i className="wake" />
+                <Image
+                  src="/images/hero/boia.webp"
+                  fill
+                  sizes="(max-width: 640px) 73vw, 35vw"
+                  alt=""
+                  loading="eager"
+                  quality={90}
                 />
-              ))}
-            </div>
-          )}
+              </div>
+            )}
+            {item.kind === "poster" && (
+              <svg viewBox="0 0 710 196" className="ripples" aria-hidden>
+                <g
+                  fill="none"
+                  stroke="#e3fff4"
+                  strokeWidth="2.3"
+                  strokeLinecap="round"
+                >
+                  <path d="M91 85q65 7 122 0t71 0m252 86q31 3 69 -1t51 -1" />
+                  <path d="M396 180q34 3 72 0t73 -1m-428 -91q29 4 54 0M493 22q45 1 94 -3" />
+                  <path d="M0 39q41 3 68 0t98 -1m40 103q12 2 40 0t56 -1m281 -67q46 1 78 -2" />
+                </g>
+              </svg>
+            )}
+            {item.kind === "poster" && (
+              <div className="gleam" aria-hidden>
+                {Array.from({ length: 12 }, (_, i) => (
+                  <i
+                    key={i}
+                    style={{
+                      top: ((i * 37) % 93) + "%",
+                      left: ((i * 41) % 97) + "%",
+                      animationDelay: -i * 0.53 + "s",
+                    }}
+                  />
+                ))}
+              </div>
+            )}
+          </div>
         </div>
-      </div>
+      ))}
       <div className="tint" />
       <div className="wrap stage">
         <div className="opening">
@@ -149,11 +232,28 @@ export default function Hero() {
             Role para explorar
           </a>
           {length > 1 && (
-            <div className="scenes">
-              <div className="count" aria-live="polite" aria-atomic="true">
+            <div
+              className="scenes"
+              onFocus={(e) => {
+                if (
+                  e.target.matches(":focus-visible") &&
+                  !e.target.closest(".pause")
+                )
+                  setManual(true);
+              }}
+              onBlur={(e) => {
+                if (!e.currentTarget.contains(e.relatedTarget))
+                  setManual(false);
+              }}
+            >
+              <div
+                className="count"
+                aria-live={auto ? "off" : "polite"}
+                aria-atomic="true"
+              >
                 <span className="sr-only">Cena </span>
                 {pad(index + 1)}
-                <span className="track">
+                <span key={index} className={auto ? "track auto" : "track"}>
                   <i
                     style={{
                       width: 100 / length + "%",
@@ -164,6 +264,7 @@ export default function Hero() {
                 <span className="sr-only"> de </span>
                 <span>{pad(length)}</span>
               </div>
+              <Pause compact />
               <button
                 className="round"
                 aria-label="Cena anterior"

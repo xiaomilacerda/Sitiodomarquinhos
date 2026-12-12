@@ -36,6 +36,43 @@ export default function Motion() {
               },
             },
           );
+          gsap.utils
+            .toArray<HTMLElement>(
+              "#sitio .copy, .forest .copy, #eventos .wrap, #galeria .wrap, .visit .copy, #localizacao .copy, .invitation .copy",
+            )
+            .forEach((section) => {
+              gsap.from(section.children, {
+                y: mobile ? 18 : 34,
+                opacity: 0,
+                duration: 0.73,
+                stagger: 0.09,
+                ease: "power3.out",
+                scrollTrigger: {
+                  trigger: section,
+                  start: "top 92%",
+                  once: true,
+                },
+              });
+            });
+          gsap.from("#sitio .crop", {
+            scale: 0.91,
+            rotation: -4,
+            scrollTrigger: {
+              trigger: "#sitio .art",
+              start: "top bottom",
+              end: "center 60%",
+              scrub: 0.5,
+            },
+          });
+          gsap.from(".tile", {
+            y: mobile ? 20 : 52,
+            rotation: mobile ? 0 : 2,
+            opacity: 0,
+            duration: 0.76,
+            stagger: 0.1,
+            ease: "power3.out",
+            scrollTrigger: { trigger: ".rail", start: "top 92%", once: true },
+          });
           if (!mobile) {
             gsap.fromTo(
               ".water",
