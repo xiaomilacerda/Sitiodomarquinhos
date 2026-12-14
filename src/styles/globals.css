@@ -228,3 +228,8 @@ body.still .ticket-cta { animation: none; }
   #experiencias .panorama:after { inset: auto 0 calc(56.25vw - 12px); height: 56px; background: linear-gradient(#00577e,transparent); }
   #experiencias .wave { height: 44px; }
 }
+
+/* Circular heritage brand */
+header .brand { --brand-height: 72px; }
+footer .brand { --brand-height: 128px; }
+@media (max-width: 640px) { header .brand { --brand-height: 64px; } footer .brand { --brand-height: 112px; } }
