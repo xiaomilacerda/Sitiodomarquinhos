@@ -211,3 +211,8 @@ footer .brand { --brand-height: 104px; max-width: 210px; }
 body.still .ticket-cta { animation: none; }
 @media (prefers-reduced-motion: reduce) { .ticket-cta { animation: none; } }
 @media (max-width: 640px) { #inicio .actions .ticket-cta { white-space: nowrap; } .floating.ticket-floating { bottom: max(16px, env(safe-area-inset-bottom)); } }
+
+/* Preserve both barbecue pavilions in a landscape photo frame. */
+#churrasqueiras .crop { position: relative; width: 100%; height: auto; min-height: 0; aspect-ratio: 16 / 9; border-radius: 28px; overflow: hidden; }
+#churrasqueiras .crop img { object-fit: cover; object-position: center; }
+@media (max-width: 760px) { #churrasqueiras .crop { border-radius: 22px; aspect-ratio: 16 / 9; } }
