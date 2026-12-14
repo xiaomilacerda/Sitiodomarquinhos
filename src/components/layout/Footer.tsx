@@ -1,5 +1,5 @@
 import Pause from "../ui/Pause";
-import { ArrowUp, ArrowUpRight, MessageCircle } from "lucide-react";
+import { ArrowUp, ArrowUpRight, Ticket } from "lucide-react";
 import Link from "next/link";
 import { site, navigation } from "@/config/site";
 import { whatsappAvailable } from "@/lib/contact";
@@ -48,11 +48,11 @@ export default function Footer() {
       {whatsappAvailable && (
         <Contact
           source="flutuante"
-          intent="general"
-          className="floating"
-          aria-label="Falar no WhatsApp"
+          intent="tickets"
+          className="floating ticket-floating ticket-cta"
+          aria-label="Comprar ingresso pelo WhatsApp"
         >
-          <MessageCircle size={26} />
+          <Ticket size={22} /> <span>Comprar ingresso</span>
         </Contact>
       )}
     </footer>
