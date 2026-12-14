@@ -73,7 +73,12 @@ export const site = {
     { kind: "photo", src: "/images/hero/file_000000000efc820eb51f3a3ec7a8d893.png", alt: "Vista aérea panorâmica do Sítio do Marquinhos em Gravataí.", position: "50% 65%" },
     { kind: "photo", src: "/images/hero/file_000000000628820eb6a6e6b7c3423a63.png", alt: "Vista aérea frontal da área de lazer do Sítio do Marquinhos.", position: "45% 50%" },
   ] as [Media, ...Media[]],
-  welcome: green,
+  welcome: {
+    kind: "photo",
+    src: "/file_00000000be40820eac68c4bae065b50b.png",
+    alt: "Lojinha do Sítio do Marquinhos com boias coloridas, acessórios para piscina e freezer de sorvetes.",
+    position: "50% 40%",
+  } as Media,
   dive: water,
   lunch: picnic,
   invitation: dusk,
