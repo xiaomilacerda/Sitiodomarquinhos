@@ -41,9 +41,10 @@ const water: Media = {
   position: "79% 50%",
 };
 const picnic: Media = {
-  kind: "poster",
-  src: "/images/churrasqueiras/almoco.svg",
-  alt: "Ilustração de um churrasco ao ar livre.",
+  kind: "photo",
+  src: "/file_00000000a6c0820ea736fd95c6aa86da.png",
+  alt: "Área coberta de churrasqueiras com mesas e bancos ao lado do gramado.",
+  position: "50% 50%",
 };
 
 export const site = {
