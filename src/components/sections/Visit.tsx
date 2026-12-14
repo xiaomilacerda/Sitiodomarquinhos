@@ -25,19 +25,19 @@ export default function Visit() {
               Ingressos e informações
             </div>
             <h2>
-              Planeje <span>sua visita.</span>
+              Garanta <span>seu ingresso.</span>
             </h2>
             <Contact
               intent="tickets"
               source="ingressos"
-              className="pill sun"
+              className="pill sun ticket-cta"
               fallback={
                 <>
-                  Consultar ingressos <ArrowUpRight size={19} />
+                  Comprar ingresso <ArrowUpRight size={19} />
                 </>
               }
             >
-              Consultar ingressos <ArrowUpRight size={19} />
+              Comprar ingresso <ArrowUpRight size={19} />
             </Contact>
           </div>
           <div className="faq">
@@ -168,16 +168,16 @@ export default function Visit() {
             Vamos passar <br />o dia juntos?
           </h2>
           <Contact
-            intent="visit"
+            intent="tickets"
             source="convite"
-            className="pill sun"
+            className="pill sun ticket-cta"
             fallback={
               <>
-                Planeje sua visita <ArrowUpRight size={19} />
+                Comprar ingresso <ArrowUpRight size={19} />
               </>
             }
           >
-            Planeje sua visita <ArrowUpRight size={19} />
+            Comprar ingresso <ArrowUpRight size={19} />
           </Contact>
         </div>
       </section>
