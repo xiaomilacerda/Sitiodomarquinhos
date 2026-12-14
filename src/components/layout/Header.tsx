@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { ArrowUpRight, Menu, X, MessageCircle } from "lucide-react";
+import { ArrowUpRight, Menu, X, Ticket } from "lucide-react";
 import { navigation } from "@/config/site";
 import Contact from "@/components/ui/Contact";
 import Brand from "@/components/ui/Brand";
@@ -43,18 +43,18 @@ export default function Header() {
   ));
   const contact = (
     <Contact
-      intent="general"
+      intent="tickets"
       source="cabecalho"
-      className="pill sun header-cta"
+      className="pill sun header-cta ticket-cta"
       fallback={
         <>
-          Fale conosco
+          Comprar ingresso
           <ArrowUpRight size={19} />
         </>
       }
     >
-      <MessageCircle size={19} />
-      Fale conosco
+      <Ticket size={19} />
+      Comprar ingresso
     </Contact>
   );
   return (
