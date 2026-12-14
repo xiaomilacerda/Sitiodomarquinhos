@@ -68,7 +68,11 @@ export const site = {
   sports: null as Feature | null,
   events: { details: null as string | null },
   reviews: [] as Review[],
-  hero: [summer, green, dusk] as [Media, ...Media[]],
+  hero: [
+    { kind: "photo", src: "/images/hero/file_000000000efc820eb51f3a3ec7a8d893.png", alt: "Vista aérea panorâmica do Sítio do Marquinhos em Gravataí.", position: "50% 65%" },
+    { kind: "photo", src: "/images/hero/file_00000000151c820eaf7a5fab837543d5.png", alt: "Vista aérea das piscinas e tobogãs do Sítio do Marquinhos.", position: "50% 50%" },
+    { kind: "photo", src: "/images/hero/file_000000000628820eb6a6e6b7c3423a63.png", alt: "Vista aérea frontal da área de lazer do Sítio do Marquinhos.", position: "45% 50%" },
+  ] as [Media, ...Media[]],
   welcome: green,
   dive: water,
   lunch: picnic,
