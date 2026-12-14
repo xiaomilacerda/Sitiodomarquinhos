@@ -35,10 +35,10 @@ const dusk: Media = {
   position: "74% 50%",
 };
 const water: Media = {
-  kind: "poster",
-  src: "/images/piscinas/mergulho.webp",
-  alt: "Ilustração de uma boia listrada sobre a água iluminada pelo sol.",
-  position: "79% 50%",
+  kind: "photo",
+  src: "/file_000000008830820ea145ea09e3192452.png",
+  alt: "Piscinas e tobogãs do Sítio do Marquinhos em um dia de lazer.",
+  position: "50% 50%",
 };
 const picnic: Media = {
   kind: "photo",
