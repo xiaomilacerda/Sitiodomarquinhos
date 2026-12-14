@@ -216,3 +216,15 @@ body.still .ticket-cta { animation: none; }
 #churrasqueiras .crop { position: relative; width: 100%; height: auto; min-height: 0; aspect-ratio: 16 / 9; border-radius: 28px; overflow: hidden; }
 #churrasqueiras .crop img { object-fit: cover; object-position: center; }
 @media (max-width: 760px) { #churrasqueiras .crop { border-radius: 22px; aspect-ratio: 16 / 9; } }
+
+/* Pool panorama: keep the slide and swimming area visible. */
+#experiencias .panorama { background: #00577e; }
+#experiencias .water img { object-position: 60% center !important; }
+#experiencias .panorama:after { background: linear-gradient(90deg,#003048f5 0%,#003048d9 25%,#00325070 48%,transparent 75%); }
+@media (max-width: 760px) {
+  #experiencias .panorama { padding: 70px 0 calc(56.25vw + 48px); }
+  #experiencias .water { inset: auto 0 28px; height: 56.25vw; }
+  #experiencias .water img { object-position: center !important; object-fit: contain !important; }
+  #experiencias .panorama:after { inset: auto 0 calc(56.25vw - 12px); height: 56px; background: linear-gradient(#00577e,transparent); }
+  #experiencias .wave { height: 44px; }
+}
