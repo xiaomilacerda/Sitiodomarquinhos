@@ -10,7 +10,7 @@ import {
   ArrowDown,
   ArrowLeft,
   ArrowRight,
-  CalendarDays,
+  Ticket,
   Sun,
 } from "lucide-react";
 import Image from "next/image";
@@ -18,6 +18,7 @@ import { site } from "@/config/site";
 import { useSwipe } from "@/hooks/useSwipe";
 import Surface from "../animations/Surface";
 import Pause from "../ui/Pause";
+import Contact from "../ui/Contact";
 import { useMotion } from "@/hooks/useMotion";
 import MediaFrame from "../ui/MediaFrame";
 
@@ -225,13 +226,13 @@ export default function Hero() {
           </h1>
           <p>
             Descubra um lugar para aproveitar o dia, reunir quem você ama e
-            criar novas memórias em Gravataí.
+            criar novas memórias em Gravataí. Compre seu ingresso pelo WhatsApp.
           </p>
           <div className="actions">
-            <a className="pill sun" href="#visita">
-              <CalendarDays size={19} aria-hidden />
-              Planeje sua visita
-            </a>
+            <Contact intent="tickets" source="hero" className="pill sun ticket-cta">
+              <Ticket size={19} aria-hidden />
+              Comprar ingresso
+            </Contact>
             <a className="pill outline-btn" href="#sitio">
               Conheça o parque <ArrowDown size={19} aria-hidden />
             </a>
