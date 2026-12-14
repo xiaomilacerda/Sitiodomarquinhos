@@ -949,3 +949,29 @@ header .mobile-toggle {
 @media (max-width: 560px) and (max-height: 720px) {
   #inicio .opening h1 { font-size: min(10.7vw, 6.5svh); }
 }
+
+/* Mobile art direction: reserve a clear photographic window below the CTA. */
+@media (max-width: 760px), (max-aspect-ratio: 9/10) {
+  #inicio .stage {
+    padding-top: calc(env(safe-area-inset-top) + var(--header) + 18px);
+  }
+  #inicio .opening h1 { font-size: clamp(32px, 9.8vw, 68px); }
+  #inicio .intro { margin-bottom: 13px; }
+  #inicio .opening p { margin-top: 15px; line-height: 1.4; }
+  #inicio .actions { margin-top: 15px; }
+  #inicio .poster:has(img[src*="file_00000000"]) {
+    height: 51%;
+    bottom: 4%;
+    mask-image: linear-gradient(transparent, black 17%, black 94%, transparent);
+  }
+  #inicio img[src*="151c820e"] { object-position: 38% 45% !important; }
+  #inicio img[src*="0efc820e"] { object-position: 23% 58% !important; }
+  #inicio img[src*="0628820e"] { object-position: 15% 37% !important; }
+  #inicio .tint {
+    background: linear-gradient(180deg, #002d48 0%, #003b55e8 32%, #003b5590 48%, transparent 64%, transparent 87%, #002636b8 100%);
+  }
+}
+@media (max-width: 560px) and (max-height: 720px) {
+  #inicio .stage { padding-top: calc(env(safe-area-inset-top) + var(--header) + 8px); }
+  #inicio .opening h1 { font-size: min(9.8vw, 6.1svh); }
+}
