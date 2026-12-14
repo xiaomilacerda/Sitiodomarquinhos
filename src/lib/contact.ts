@@ -1,6 +1,6 @@
 const messages = {
   tickets:
-    "Olá, Marquinhos! Vim pelo site oficial do Sítio do Marquinhos e gostaria de saber os valores dos ingressos e como funciona o desconto especial para pagamento em dinheiro.",
+    "Olá, vim pelo site, gostaria de comprar um ingresso",
   events:
     "Olá, Marquinhos! Conheci o Sítio pelo site e gostaria de receber informações e um orçamento para realizar uma confraternização.",
   visit:
@@ -15,7 +15,7 @@ export type ContactIntent = keyof typeof messages;
 
 export function whatsappLink(
   intent: ContactIntent,
-  number = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "",
+  number = "5551999668727",
 ): string | null {
   const digits = number
     .trim()
