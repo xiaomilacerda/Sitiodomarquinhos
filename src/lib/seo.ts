@@ -67,6 +67,7 @@ export function pageMetadata(
 
 export const metadata: Metadata = {
   metadataBase: base,
+  icons: { icon: "/file_00000000c81c820e99d8f509331ab1d7.png", apple: "/file_00000000c81c820e99d8f509331ab1d7.png" },
   ...pageMetadata(title, site.description, "/"),
   robots: { index: indexable, follow: indexable },
   verification: { google: process.env.GOOGLE_SITE_VERIFICATION || undefined },
@@ -76,6 +77,7 @@ export const jsonLd = {
   "@context": "https://schema.org",
   "@type": "LocalBusiness",
   name: site.name,
+  logo: siteUrl && `${siteUrl}/file_00000000c81c820e99d8f509331ab1d7.png`,
   description: site.description,
   url: siteUrl,
   image: siteUrl && `${siteUrl}/social.png`,
