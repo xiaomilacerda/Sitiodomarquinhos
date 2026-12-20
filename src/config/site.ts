@@ -237,7 +237,7 @@ export const site = {
       "portrait",
     ),
     galleryPhoto(
-      "estrutura-02-espaco-rustico-de-convivencia",
+      "estrutura-02-espaco-rustico-de-convivencia-organizado",
       "Espaço de convivência",
       "Estrutura",
       "Ambiente coberto com decoração rústica, mesas e bancos.",
