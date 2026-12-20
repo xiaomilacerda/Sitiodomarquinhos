@@ -8,14 +8,14 @@ export type Guide = {
   heading: string;
   intro: string;
   image: Media;
-  sections: { heading: string; paragraphs: string[]; image?: Media }[];
+  sections: { heading: string; paragraphs: string[]; image?: Media; directions?: boolean }[];
 };
 
 export const guides: Guide[] = [
   {
     path: "/parque-aquatico",
     label: "Piscinas e tobogãs",
-    title: "Parque aquático em Gravataí | Sítio do Marquinhos",
+    title: "Piscinas e tobogãs em Gravataí, RS | Sítio do Marquinhos",
     description:
       "Conheça as piscinas para adultos e crianças, os tobogãs e as atrações do Sítio do Marquinhos, parque aquático em Gravataí, perto de Porto Alegre.",
     heading: "Parque aquático em Gravataí para toda a família",
@@ -30,7 +30,7 @@ export const guides: Guide[] = [
       {
         heading: "Piscinas para adultos e crianças",
         paragraphs: [
-          "A área aquática conta com piscinas para públicos de diferentes idades e escorregadores que fazem parte da diversão. As fotografias do próprio parque mostram a disposição das piscinas e a estrutura dos tobogãs, para você conhecer o local antes de sair de casa.",
+          "A área aquática conta com piscinas para públicos de diferentes idades e escorregadores que fazem parte da diversão. Na vista aérea, você pode comparar a posição das três piscinas e combinar um ponto de encontro com a família antes de sair de casa.",
           "Planeje a visita de acordo com o perfil da sua família. Crianças devem permanecer sob a supervisão de um adulto responsável. Confirme com a equipe as regras de utilização das piscinas e atrações e as condições de funcionamento no dia escolhido.",
         ],
         image: {
@@ -59,7 +59,7 @@ export const guides: Guide[] = [
   {
     path: "/churrasqueiras",
     label: "Churrasqueiras e lazer",
-    title: "Churrasqueiras em Gravataí | Sítio do Marquinhos",
+    title: "Churrasqueiras em Gravataí, RS | Sítio do Marquinhos",
     description:
       "Conheça as churrasqueiras cobertas, mesas, bancos, gramado e piscinas do Sítio do Marquinhos. Planeje seu churrasco em família em Gravataí, RS.",
     heading: "Churrasqueiras e lazer em Gravataí",
@@ -123,7 +123,7 @@ export const guides: Guide[] = [
         heading: "Como comprar o ingresso",
         paragraphs: [
           "Use o botão de compra para abrir uma conversa com o WhatsApp oficial do parque. Informe a data planejada, o número de adultos e crianças e, se for o caso, que deseja utilizar uma churrasqueira.",
-          "Os valores, regras para crianças e formas de pagamento devem ser confirmados diretamente com a equipe. A solicitação pelo WhatsApp não é uma confirmação de reserva até que o atendimento confirme as condições da visita.",
+          "Os valores, regras para crianças e formas de pagamento devem ser confirmados diretamente com a equipe. Aguarde a confirmação da equipe antes de considerar a visita reservada.",
         ],
       },
       {
@@ -132,7 +132,14 @@ export const guides: Guide[] = [
           site.hours +
             ". Confirme a abertura no dia escolhido, principalmente em caso de alteração do clima, feriados ou programação especial.",
           site.location.address +
-            " O Sítio está situado na região metropolitana de Porto Alegre. Utilize o botão de rota para traçar o caminho até o endereço no Google Maps. O estacionamento gratuito é divulgado pelo parque.",
+            " Há estacionamento gratuito no local.",
+        ],
+      },
+      {
+        heading: "Como chegar de Porto Alegre ou Cachoeirinha",
+        directions: true,
+        paragraphs: [
+          "No Google Maps, selecione seu ponto de partida e confira se o destino é o Sítio do Marquinhos, em Neópolis, Gravataí. Se a turma vier em carros separados, compartilhe o mesmo destino com todos e confira o trânsito antes de sair.",
         ],
       },
       {

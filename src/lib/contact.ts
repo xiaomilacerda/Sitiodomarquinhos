@@ -1,6 +1,7 @@
 const messages = {
   tickets:
     "Olá, vim pelo site, gostaria de comprar um ingresso",
+  barbecue: "Olá! Vim pelo site do Sítio do Marquinhos. Gostaria de consultar a disponibilidade de churrasqueiras e os valores dos ingressos para o meu grupo.",
   events:
     "Olá, Marquinhos! Conheci o Sítio pelo site e gostaria de receber informações e um orçamento para realizar uma confraternização.",
   visit:

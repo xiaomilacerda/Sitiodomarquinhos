@@ -62,6 +62,10 @@ const pad = (i: number) => String(i).padStart(2, "0");
 export default function Hero() {
   const [index, setIndex] = useState(0);
   const length = site.hero.length;
+  const [prepared, setPrepared] = useState<number[]>([0]);
+  const [shown, setShown] = useState(0);
+  const prepare = (i: number) =>
+    setPrepared(previous => previous.includes(i) ? previous : [...previous, i]);
   const change = (delta: number) =>
     setIndex((old) => (old + delta + length) % length);
   const swipe = useSwipe(change);
@@ -98,6 +102,27 @@ export default function Hero() {
     );
     return () => clearTimeout(timer);
   }, [auto, length, index]);
+  // Give the first image a head start. Keep the current photo visible until
+  // the requested one is decoded, even on slow connections or rapid swipes.
+  useEffect(() => {
+    if (!auto) return;
+    const timer = setTimeout(() => prepare((index + 1) % length), sceneDuration / 2);
+    return () => clearTimeout(timer);
+  }, [auto, index, length]);
+  useEffect(() => {
+    const img = root.current?.querySelector<HTMLImageElement>(`[data-slide="${index}"] img`);
+    if (!img) return;
+    let current = true;
+    img.decode().then(() => {
+      if (current) {
+        prepare(index);
+        setShown(index);
+      }
+    }).catch(() => {
+      if (current && img.naturalWidth) setShown(index);
+    });
+    return () => {current = false};
+  }, [index]);
   function parallax(e: PointerEvent<HTMLElement>) {
     if (!playing || e.pointerType !== "mouse") return;
     const el = e.currentTarget;
@@ -126,13 +151,13 @@ export default function Hero() {
     >
       {site.hero.map((item, i) => (
         <div
-          className={i === index ? "poster active" : "poster"}
+          data-slide={i} className={i === shown ? "poster active" : "poster"}
           key={item.src}
-          aria-hidden={i !== index}
+          aria-hidden={i !== shown}
           data-toucan={item.src === "/images/hero/cartaz-1.webp" || undefined}
         >
           <div className="scene">
-            <MediaFrame item={item} sizes="100vw" hero priority={i === 0} />
+            {(prepared.includes(i) || i === index) && <MediaFrame item={item} sizes="100vw" hero priority={i === 0} />}
             {item.kind === "poster" && (
               <>
                 <Surface running={playing && i === index} />
@@ -219,8 +244,7 @@ export default function Hero() {
             </span>
           </h1>
           <p>
-            Piscinas, tobogãs e lazer em família em Gravataí. Aproveite o dia
-            com quem você ama e compre seu ingresso pelo WhatsApp.
+            Piscinas, tobogãs e churrasqueiras em Gravataí. Consulte valores e compre seu ingresso pelo WhatsApp.
           </p>
           <div className="actions">
             <Contact

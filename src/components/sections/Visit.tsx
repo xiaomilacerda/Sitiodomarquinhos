@@ -67,7 +67,8 @@ export default function Visit() {
                 {site.tickets ??
                   "Consulte os valores para adultos e crianças diretamente com a equipe."}{" "}
                 {site.payment ??
-                  "Consulte as condições e formas de pagamento para a data da sua visita."}
+                  "Informe a data da visita e a idade das crianças."}
+                {" "}<Contact intent="tickets" source="faq-ingressos" className="text-link">Consultar ingressos pelo WhatsApp</Contact>
               </p>
             </details>
             <details>

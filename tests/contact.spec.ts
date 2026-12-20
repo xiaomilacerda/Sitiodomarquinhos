@@ -17,6 +17,7 @@ test("normaliza o número e preserva cada mensagem após a codificação", () =>
   const messages = new Set<string>();
   for (const intent of [
     "tickets",
+    "barbecue",
     "events",
     "visit",
     "groups",
@@ -29,7 +30,7 @@ test("normaliza o número e preserva cada mensagem após a codificação", () =>
     messages.add(message);
     if (intent === "tickets") {
       expect(message).toBe(
-        "Olá, Marquinhos! Vim pelo site oficial do Sítio do Marquinhos e gostaria de saber os valores dos ingressos e como funciona o desconto especial para pagamento em dinheiro.",
+        "Olá, vim pelo site, gostaria de comprar um ingresso",
       );
     }
     if (intent === "events") {
@@ -38,5 +39,15 @@ test("normaliza o número e preserva cada mensagem após a codificação", () =>
       );
     }
   }
-  expect(messages.size).toBe(5);
+  expect(messages.size).toBe(6);
+});
+
+test("os guias encaminham cada consulta ao WhatsApp oficial", async ({page}) => {
+ for (const path of ["/churrasqueiras","/parque-aquatico","/ingressos"]) {
+  await page.goto(path);
+  const link=page.locator('[data-whatsapp-source="guia-introducao"]');
+  await expect(link).toHaveAttribute("href", whatsappLink(path==="/churrasqueiras"?"barbecue":"tickets")!);
+  await expect(page.locator("h1")).toHaveCount(1);
+  await expect(page.locator("script[src*='facebook.net'],script[src*='googletagmanager.com']")).toHaveCount(0);
+ }
 });

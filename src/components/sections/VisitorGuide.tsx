@@ -32,7 +32,7 @@ export default function VisitorGuide({ guide }: { guide: Guide }) {
           }}
         />
       )}
-      <div className="guide-top">
+      <div role="banner" className="guide-top">
         <div className="wrap guide-nav">
           <Brand />
           <Link href="/">
@@ -52,7 +52,7 @@ export default function VisitorGuide({ guide }: { guide: Guide }) {
           <nav aria-label="Caminho da página" className="guide-breadcrumb">
             <Link href="/">Início</Link>
             <span aria-hidden> / </span>
-            <span>{guide.label}</span>
+            <span aria-current="page">{guide.label}</span>
           </nav>
           <div className="guide-intro">
             <div>
@@ -62,11 +62,11 @@ export default function VisitorGuide({ guide }: { guide: Guide }) {
               <h1>{guide.heading}</h1>
               <p>{guide.intro}</p>
               <Contact
-                intent="tickets"
+                intent={guide.path === "/churrasqueiras" ? "barbecue" : "tickets"}
                 source="guia-introducao"
                 className="pill sun"
               >
-                <Ticket size={18} /> Comprar ingresso
+                <Ticket size={18} aria-hidden /> {guide.path === "/churrasqueiras" ? "Consultar churrasqueiras" : "Comprar ingresso"}
               </Contact>
             </div>
             <div className="guide-cover">
@@ -85,8 +85,7 @@ export default function VisitorGuide({ guide }: { guide: Guide }) {
                   {section.paragraphs.map((p) => (
                     <p key={p}>{p}</p>
                   ))}
-                  {section.heading ===
-                    "Horário de funcionamento e endereço" && (
+                  {section.directions && (
                     <a
                       className="text-link"
                       href={site.location.route}

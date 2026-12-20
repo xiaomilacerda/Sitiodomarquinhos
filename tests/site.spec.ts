@@ -79,7 +79,8 @@ test("a capa muda de cena e conduz às seções", async ({ page }) => {
   await expect.poll(() => hero.innerText()).not.toBe(initial);
   await hero.locator('a[href="#sitio"]').first().click();
   await expect(page.locator("#sitio")).toBeInViewport();
-  await hero.locator('a[href="#visita"]').first().click();
+  await expect(hero.locator('.poster.active img')).toHaveAttribute('alt', /panorâmica/i);
+  await page.locator('.desktop-nav a[href="#visita"]').click();
   await expect(page.locator("#visita")).toBeInViewport();
 });
 
