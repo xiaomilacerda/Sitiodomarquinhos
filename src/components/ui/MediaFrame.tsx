@@ -21,16 +21,18 @@ export default function MediaFrame({
       alt: item.alt,
       fill: true,
       sizes: "100vw",
-      quality: 85,
+      quality: 75,
     }).props.srcSet;
-  const style = { objectFit: fit, objectPosition: item.position || "50% 50%" };
+  const position =
+    item.position?.replace(/%/g, "").replace(/ /g, "-") ?? "50-50";
   const image = (
     <Image
       fill
       alt={item.alt}
       sizes={sizes}
-      quality={85}
-      style={style}
+      quality={priority ? 82 : 75}
+      className={`media-frame media-${fit}`}
+      data-position={position}
       src={item.src}
       loading={priority ? "eager" : "lazy"}
       fetchPriority={priority ? "high" : hero ? "low" : "auto"}

@@ -6,13 +6,7 @@ import {
   type CSSProperties,
   type PointerEvent,
 } from "react";
-import {
-  ArrowDown,
-  ArrowLeft,
-  ArrowRight,
-  Ticket,
-  Sun,
-} from "lucide-react";
+import { ArrowDown, ArrowLeft, ArrowRight, Ticket, Sun } from "lucide-react";
 import Image from "next/image";
 import { site } from "@/config/site";
 import { useSwipe } from "@/hooks/useSwipe";
@@ -117,7 +111,7 @@ export default function Hero() {
   return (
     <section
       id="inicio"
-      aria-label="Verão no Sítio"
+      aria-label="Parque aquático Sítio do Marquinhos em Gravataí"
       {...swipe}
       ref={root}
       data-scene={index + 1}
@@ -202,8 +196,8 @@ export default function Hero() {
       <div className="wrap stage">
         <div className="opening">
           <div className="eyebrow intro">
-            <Sun aria-hidden size={21} strokeWidth={2.5} /> Lazer <i /> Natureza{" "}
-            <i /> Diversão
+            <Sun aria-hidden size={21} strokeWidth={2.5} /> Parque aquático{" "}
+            <i /> Gravataí, RS
           </div>
           <h1>
             <span>Os melhores</span> <span>momentos são</span>{" "}
@@ -225,11 +219,15 @@ export default function Hero() {
             </span>
           </h1>
           <p>
-            Descubra um lugar para aproveitar o dia, reunir quem você ama e
-            criar novas memórias em Gravataí. Compre seu ingresso pelo WhatsApp.
+            Piscinas, tobogãs e lazer em família em Gravataí. Aproveite o dia
+            com quem você ama e compre seu ingresso pelo WhatsApp.
           </p>
           <div className="actions">
-            <Contact intent="tickets" source="hero" className="pill sun ticket-cta">
+            <Contact
+              intent="tickets"
+              source="hero"
+              className="pill sun ticket-cta"
+            >
               <Ticket size={19} aria-hidden />
               Comprar ingresso
             </Contact>

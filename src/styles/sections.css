@@ -665,3 +665,170 @@ body:has(header:not(.scrolled)) .floating {
     grid-template-columns: 1fr;
   }
 }
+
+/* Visitor guides: useful landing pages, consistent with the home page. */
+.guide-top {
+  background: #063341;
+  color: white;
+}
+.guide-nav {
+  min-height: 86px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  justify-content: space-between;
+}
+.guide-nav > a:not(.brand):not(.pill) {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+}
+.guide-main {
+  padding: 32px 0 80px;
+}
+.guide-breadcrumb {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 14px;
+  margin-bottom: 32px;
+}
+.guide-breadcrumb a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.guide-intro {
+  display: grid;
+  grid-template-columns: 1fr 1.05fr;
+  gap: 5%;
+  align-items: center;
+}
+.guide-intro h1 {
+  margin-block: 18px;
+  font-size: clamp(38px, 4.5vw, 72px);
+  line-height: 1.05;
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+.guide-intro p,
+.guide-section p {
+  font-size: clamp(16px, 1.2vw, 20px);
+  line-height: 1.67;
+}
+.guide-intro .pill {
+  margin-top: 24px;
+}
+.guide-cover,
+.guide-photo {
+  position: relative;
+  aspect-ratio: 4/3;
+  overflow: hidden;
+  border-radius: 24px;
+}
+.guide-content {
+  margin-top: clamp(45px, 6vw, 90px);
+  display: grid;
+  gap: 44px;
+}
+.guide-section {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 5%;
+  border-top: 1px solid #c4d9d5;
+  padding-top: 36px;
+}
+.guide-section:not(:has(.guide-photo)) {
+  display: block;
+  max-width: 900px;
+}
+.guide-section h2,
+.guide-related h2 {
+  font-size: clamp(27px, 3vw, 44px);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1.12;
+  margin-bottom: 16px;
+}
+.guide-section p + p {
+  margin-top: 15px;
+}
+.guide-related {
+  margin-top: 50px;
+  background: #c5f2f2;
+  padding: clamp(22px, 4vw, 48px);
+  border-radius: 24px;
+}
+.guide-links {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+.guide-links a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: white;
+  padding: 14px 17px;
+  border-radius: 12px;
+  font-weight: 700;
+}
+.guide-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  padding-block: 35px;
+}
+.guide-footer > div:last-child {
+  display: grid;
+  gap: 10px;
+}
+.guide-footer a:hover {
+  text-decoration: underline;
+}
+@media (max-width: 760px) {
+  .guide-nav {
+    gap: 12px;
+    min-height: 75px;
+  }
+  .guide-nav > a:not(.brand):not(.pill) {
+    font-size: 12px;
+  }
+  .guide-nav .pill {
+    font-size: 12px;
+    padding: 0 13px;
+    min-height: 44px;
+    gap: 5px;
+  }
+  .guide-nav .pill svg {
+    display: none;
+  }
+  .guide-nav .brand {
+    --brand-height: 52px;
+  }
+  .guide-intro,
+  .guide-section {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+  .guide-main {
+    padding-top: 20px;
+  }
+  .guide-photo,
+  .guide-cover {
+    border-radius: 18px;
+  }
+  .guide-footer {
+    align-items: flex-start;
+  }
+}
+@media (max-width: 359px) {
+  .guide-nav > a:not(.brand):not(.pill) {
+    display: none;
+  }
+}

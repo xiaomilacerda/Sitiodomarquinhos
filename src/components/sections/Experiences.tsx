@@ -1,3 +1,4 @@
+import Link from "next/link";
 import {
   ArrowDown,
   ArrowUpRight,
@@ -71,9 +72,11 @@ export default function Experiences() {
             Bem-vindo ao <span>Sítio do Marquinhos.</span>
           </h2>
           <p>
-            Tem gente que chega e já quer cair na piscina. Tem quem prefira
-            acender o fogo e cuidar do churrasco. Aqui em Gravataí, dá pra
-            juntar todo mundo no mesmo passeio.
+            O Sítio do Marquinhos é um parque aquático no bairro Neópolis, em
+            Gravataí, na região metropolitana de Porto Alegre. Reúna a família
+            para um dia de piscinas, churrasco, esporte e descanso em meio à
+            natureza. Tem espaço para quem prefere brincar na água, ficar à
+            sombra ou aproveitar um almoço com os amigos.
           </p>
           <a className="text-link" href="#experiencias">
             Explore o Sítio <ArrowDown size={19} />
@@ -94,9 +97,9 @@ export default function Experiences() {
               {site.pools} em Gravataí. Entre um mergulho e outro, sempre cabe
               mais uma brincadeira. {site.slides}
             </p>
-            <a className="pill sun" href="#visita">
-              Ver informações <ArrowDown size={18} />
-            </a>
+            <Link className="pill sun" href="/parque-aquatico" prefetch={false}>
+              Conheça as piscinas <ArrowUpRight size={18} />
+            </Link>
           </div>
           <Wave />
         </div>
@@ -112,9 +115,11 @@ export default function Experiences() {
               Todo mundo <span>à mesa.</span>
             </h2>
             <p>
-              Enquanto a brasa esquenta, a conversa corre solta. Combine o
-              almoço com a turma e consulte a equipe sobre o uso das
-              churrasqueiras e o que levar.
+              Enquanto a brasa esquenta, a conversa corre solta. O parque tem
+              churrasqueiras com mesas e bancos, espaços cobertos e áreas
+              arborizadas. É uma opção para quem busca um lugar para churrasco
+              em Gravataí e quer aproveitar as piscinas no mesmo passeio.
+              Consulte a equipe sobre disponibilidade e o que levar.
             </p>
             <Contact
               intent="groups"
@@ -128,6 +133,9 @@ export default function Experiences() {
             >
               Planejar um encontro <ArrowUpRight />
             </Contact>
+            <Link className="text-link" href="/churrasqueiras" prefetch={false}>
+              Conheça os espaços de churrasco <ArrowUpRight />
+            </Link>
           </div>
           <div className="crop">
             <MediaFrame
@@ -173,7 +181,12 @@ export default function Experiences() {
         <div className="wrap">
           <div className="copy">
             <h2 id="lazer-heading">Muito além das piscinas.</h2>
-            <p>Escolha como aproveitar cada momento do dia em família.</p>
+            <p>
+              Escolha como aproveitar cada momento do dia em família. Além das
+              piscinas, o Sítio oferece futebol no gramado, vôlei, espaço
+              infantil, sinuca e um espaço de convivência com palco para shows
+              ao vivo.
+            </p>
           </div>
           <div className="leisure-grid">
             {site.leisure.map((activity) => (

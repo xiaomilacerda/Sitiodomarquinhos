@@ -11,7 +11,7 @@ export type GalleryItem = Media & {
   title: string;
   orientation: "landscape" | "portrait";
 };
-export type Location = { address: string; route: string; embed: string };
+export type Location = { address: string; route: string; embed?: string };
 export type Review = {
   text: string;
   author: string;
@@ -44,13 +44,13 @@ const galleryPhoto = (
 
 const water: Media = {
   kind: "photo",
-  src: "/file_000000008830820ea145ea09e3192452.png",
+  src: "/file_000000008830820ea145ea09e3192452.webp",
   alt: "Piscinas e tobogãs do Sítio do Marquinhos em um dia de lazer.",
   position: "50% 50%",
 };
 const picnic: Media = {
   kind: "photo",
-  src: "/file_00000000a6c0820ea736fd95c6aa86da.png",
+  src: "/file_00000000a6c0820ea736fd95c6aa86da.webp",
   alt: "Área coberta de churrasqueiras com mesas e bancos ao lado do gramado.",
   position: "50% 50%",
 };
@@ -60,12 +60,19 @@ export const site = {
   city: "Gravataí",
   state: "RS",
   description:
-    "Piscinas, tobogãs, churrasqueiras, campo de futebol e lazer em família em Gravataí, na região metropolitana de Porto Alegre. Planeje sua visita ao Sítio do Marquinhos.",
+    "Parque aquático em Gravataí, RS, com piscinas, tobogãs, churrasqueiras e lazer para toda a família. Consulte ingressos e planeje sua visita pelo WhatsApp.",
   instagram: "https://www.instagram.com/sitiodomarquinhosgravatai/",
   facebook: "https://www.facebook.com/SitiodoMarquinhos1/",
   mapsSearch:
-    "https://www.google.com/maps/search/?api=1&query=S%C3%ADtio%20do%20Marquinhos%2C%20Gravata%C3%AD%2C%20RS",
-  location: null as Location | null,
+    "https://www.google.com/maps/search/?api=1&query=S%C3%ADtio%20do%20Marquinhos%20Gravata%C3%AD&query_place_id=ChIJeyMSynpyGZUR235sJVzD1o4",
+  phone: "+55 51 99966-8727",
+  streetAddress: "Rua Hélio Dávila, 81 - Neópolis",
+  postalCode: "94010-301",
+  location: {
+    address: "Rua Hélio Dávila, 81 — Neópolis, Gravataí, RS, CEP 94010-301.",
+    route:
+      "https://www.google.com/maps/dir/?api=1&destination=Rua%20H%C3%A9lio%20D%C3%A1vila%2C%2081%2C%20Ne%C3%B3polis%2C%20Gravata%C3%AD%20RS&destination_place_id=ChIJeyMSynpyGZUR235sJVzD1o4",
+  } as Location,
   hours: "Todos os dias, das 8h às 19h",
   parking: "Estacionamento gratuito",
   tickets: null as string | null,
@@ -125,26 +132,26 @@ export const site = {
   hero: [
     {
       kind: "photo",
-      src: "/images/hero/file_00000000151c820eaf7a5fab837543d5.png",
+      src: "/images/hero/file_00000000151c820eaf7a5fab837543d5.webp",
       alt: "Vista aérea das piscinas e tobogãs do Sítio do Marquinhos.",
       position: "50% 50%",
     },
     {
       kind: "photo",
-      src: "/images/hero/file_000000000efc820eb51f3a3ec7a8d893.png",
+      src: "/images/hero/file_000000000efc820eb51f3a3ec7a8d893.webp",
       alt: "Vista aérea panorâmica do Sítio do Marquinhos em Gravataí.",
       position: "50% 65%",
     },
     {
       kind: "photo",
-      src: "/images/hero/file_000000000628820eb6a6e6b7c3423a63.png",
+      src: "/images/hero/file_000000000628820eb6a6e6b7c3423a63.webp",
       alt: "Vista aérea frontal da área de lazer do Sítio do Marquinhos.",
       position: "45% 50%",
     },
   ] as [Media, ...Media[]],
   welcome: {
     kind: "photo",
-    src: "/file_00000000be40820eac68c4bae065b50b.png",
+    src: "/file_00000000be40820eac68c4bae065b50b.webp",
     alt: "Lojinha do Sítio do Marquinhos com boias coloridas, acessórios para piscina e freezer de sorvetes.",
     position: "50% 40%",
   } as Media,
@@ -311,7 +318,6 @@ export const site = {
     pending: [
       "temporada",
       "whatsapp",
-      "location",
       "tickets",
       "payment",
       "nature",

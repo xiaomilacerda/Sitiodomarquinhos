@@ -19,12 +19,10 @@ function publicOrigin(value?: string) {
 }
 
 // A Vercel fornece o domínio estável separadamente da URL efêmera do deploy.
-const productionHost = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+const officialOrigin = "https://www.sitiodomarquinhos.com.br";
 export const siteUrl = publicOrigin(
   process.env.NEXT_PUBLIC_SITE_URL ||
-    (process.env.VERCEL_ENV === "production" && productionHost
-      ? `https://${productionHost}`
-      : undefined),
+    (process.env.VERCEL_ENV === "production" ? officialOrigin : undefined),
 );
 export const indexable =
   !!siteUrl &&
@@ -39,8 +37,15 @@ const base = new URL(
       ? `https://${process.env.VERCEL_URL}`
       : "http://localhost:3000"),
 );
-const title = `${site.name} | Lazer em ${site.city}, ${site.state}`;
-const images = [{ url: new URL("/social.png", base), alt: site.name }];
+const title = `${site.name} | Parque aquático em ${site.city}, ${site.state}`;
+const images = [
+  {
+    url: new URL("/social-parque-aquatico.jpg", base),
+    alt: "Vista aérea das piscinas e tobogãs do Sítio do Marquinhos em Gravataí",
+    width: 1200,
+    height: 630,
+  },
+];
 
 export function pageMetadata(
   title: string,
@@ -67,25 +72,84 @@ export function pageMetadata(
 
 export const metadata: Metadata = {
   metadataBase: base,
-  icons: { icon: "/file_00000000c81c820e99d8f509331ab1d7.png", apple: "/file_00000000c81c820e99d8f509331ab1d7.png" },
+  icons: {
+    icon: [{ url: "/favicon-48.png", sizes: "48x48", type: "image/png" }],
+    apple: [
+      { url: "/apple-touch-icon.png", sizes: "192x192", type: "image/png" },
+    ],
+  },
   ...pageMetadata(title, site.description, "/"),
-  robots: { index: indexable, follow: indexable },
+  robots: {
+    index: indexable,
+    follow: indexable,
+    ...(indexable && {
+      googleBot: {
+        index: true,
+        follow: true,
+        "max-image-preview": "large",
+        "max-snippet": -1,
+        "max-video-preview": -1,
+      },
+    }),
+  },
   verification: { google: process.env.GOOGLE_SITE_VERIFICATION || undefined },
 };
 
 export const jsonLd = {
   "@context": "https://schema.org",
-  "@type": "LocalBusiness",
+  "@type": ["LocalBusiness", "AmusementPark"],
+  "@id": siteUrl && `${siteUrl}/#parque`,
   name: site.name,
-  logo: siteUrl && `${siteUrl}/file_00000000c81c820e99d8f509331ab1d7.png`,
+  logo: siteUrl && `${siteUrl}/apple-touch-icon.png`,
   description: site.description,
   url: siteUrl,
-  image: siteUrl && `${siteUrl}/social.png`,
+  telephone: site.phone,
+  hasMap: site.mapsSearch,
+  image: siteUrl && [
+    `${siteUrl}/social-parque-aquatico.jpg`,
+    `${siteUrl}/images/acervo/aerea-01-tres-piscinas-vista-superior.webp`,
+    `${siteUrl}/images/acervo/churrasqueiras-01-espaco-coberto-mesas-e-bancos.webp`,
+  ],
+  openingHoursSpecification: {
+    "@type": "OpeningHoursSpecification",
+    dayOfWeek: [
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday",
+      "Friday",
+      "Saturday",
+      "Sunday",
+    ],
+    opens: "08:00",
+    closes: "19:00",
+  },
   sameAs: [site.instagram, site.facebook],
   address: {
     "@type": "PostalAddress",
+    streetAddress: site.streetAddress,
     addressLocality: site.city,
     addressRegion: site.state,
+    postalCode: site.postalCode,
     addressCountry: "BR",
   },
 };
+
+export const websiteJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": siteUrl && `${siteUrl}/#website`,
+  name: site.name,
+  alternateName: "Sítio do Marquinhos Parque Aquático",
+  url: siteUrl,
+  inLanguage: "pt-BR",
+  publisher: siteUrl && { "@id": `${siteUrl}/#parque` },
+};
+
+export const publicPaths = [
+  "/",
+  "/parque-aquatico",
+  "/churrasqueiras",
+  "/ingressos",
+  "/privacidade",
+] as const;

@@ -197,39 +197,182 @@ summary {
 }
 
 /* Official brand artwork, sized independently for each placement. */
-header .brand { --brand-height: 66px; max-width: 190px; }
-footer .brand { --brand-height: 104px; max-width: 210px; }
+header .brand {
+  --brand-height: 66px;
+  max-width: 190px;
+}
+footer .brand {
+  --brand-height: 104px;
+  max-width: 210px;
+}
 @media (max-width: 640px) {
-  header .brand { --brand-height: 62px; max-width: 150px; }
-  footer .brand { --brand-height: 92px; max-width: 180px; }
+  header .brand {
+    --brand-height: 62px;
+    max-width: 150px;
+  }
+  footer .brand {
+    --brand-height: 92px;
+    max-width: 180px;
+  }
 }
 
 /* Ticket conversion CTA */
-.ticket-cta { animation: ticket-pulse 2.8s ease-in-out infinite; }
-@keyframes ticket-pulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(255,205,56,.0); } 45% { box-shadow: 0 0 0 7px rgba(255,205,56,.30); } 75% { box-shadow: 0 0 0 11px rgba(255,205,56,0); } }
-.floating.ticket-floating { width: auto; height: auto; min-height: 48px; display: flex; align-items: center; gap: 8px; padding: 12px 18px; border-radius: 999px; background: #ffcd38; color: #073b4c; font-weight: 800; font-size: 14px; text-decoration: none; }
-body.still .ticket-cta { animation: none; }
-@media (prefers-reduced-motion: reduce) { .ticket-cta { animation: none; } }
-@media (max-width: 640px) { #inicio .actions .ticket-cta { white-space: nowrap; } .floating.ticket-floating { bottom: max(16px, env(safe-area-inset-bottom)); } }
+.ticket-cta {
+  animation: ticket-pulse 2.8s ease-in-out infinite;
+}
+@keyframes ticket-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(255, 205, 56, 0);
+  }
+  45% {
+    box-shadow: 0 0 0 7px rgba(255, 205, 56, 0.3);
+  }
+  75% {
+    box-shadow: 0 0 0 11px rgba(255, 205, 56, 0);
+  }
+}
+.floating.ticket-floating {
+  width: auto;
+  height: auto;
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 18px;
+  border-radius: 999px;
+  background: #ffcd38;
+  color: #073b4c;
+  font-weight: 800;
+  font-size: 14px;
+  text-decoration: none;
+}
+body.still .ticket-cta {
+  animation: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ticket-cta {
+    animation: none;
+  }
+}
+@media (max-width: 640px) {
+  #inicio .actions .ticket-cta {
+    white-space: nowrap;
+  }
+  .floating.ticket-floating {
+    bottom: max(16px, env(safe-area-inset-bottom));
+  }
+}
 
 /* Preserve both barbecue pavilions in a landscape photo frame. */
-#churrasqueiras .crop { position: relative; width: 100%; height: auto; min-height: 0; aspect-ratio: 16 / 9; border-radius: 28px; overflow: hidden; }
-#churrasqueiras .crop img { object-fit: cover; object-position: center; }
-@media (max-width: 760px) { #churrasqueiras .crop { border-radius: 22px; aspect-ratio: 16 / 9; } }
+#churrasqueiras .crop {
+  position: relative;
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  aspect-ratio: 16 / 9;
+  border-radius: 28px;
+  overflow: hidden;
+}
+#churrasqueiras .crop img {
+  object-fit: cover;
+  object-position: center;
+}
+@media (max-width: 760px) {
+  #churrasqueiras .crop {
+    border-radius: 22px;
+    aspect-ratio: 16 / 9;
+  }
+}
 
 /* Pool panorama: keep the slide and swimming area visible. */
-#experiencias .panorama { background: #00577e; }
-#experiencias .water img { object-position: 60% center !important; }
-#experiencias .panorama:after { background: linear-gradient(90deg,#003048f5 0%,#003048d9 25%,#00325070 48%,transparent 75%); }
+#experiencias .panorama {
+  background: #00577e;
+}
+#experiencias .water img {
+  object-position: 60% center !important;
+}
+#experiencias .panorama:after {
+  background: linear-gradient(
+    90deg,
+    #003048f5 0%,
+    #003048d9 25%,
+    #00325070 48%,
+    transparent 75%
+  );
+}
 @media (max-width: 760px) {
-  #experiencias .panorama { padding: 70px 0 calc(56.25vw + 48px); }
-  #experiencias .water { inset: auto 0 28px; height: 56.25vw; }
-  #experiencias .water img { object-position: center !important; object-fit: contain !important; }
-  #experiencias .panorama:after { inset: auto 0 calc(56.25vw - 12px); height: 56px; background: linear-gradient(#00577e,transparent); }
-  #experiencias .wave { height: 44px; }
+  #experiencias .panorama {
+    padding: 70px 0 calc(56.25vw + 48px);
+  }
+  #experiencias .water {
+    inset: auto 0 28px;
+    height: 56.25vw;
+  }
+  #experiencias .water img {
+    object-position: center !important;
+    object-fit: contain !important;
+  }
+  #experiencias .panorama:after {
+    inset: auto 0 calc(56.25vw - 12px);
+    height: 56px;
+    background: linear-gradient(#00577e, transparent);
+  }
+  #experiencias .wave {
+    height: 44px;
+  }
 }
 
 /* Circular heritage brand */
-header .brand { --brand-height: 72px; }
-footer .brand { --brand-height: 128px; }
-@media (max-width: 640px) { header .brand { --brand-height: 64px; } footer .brand { --brand-height: 112px; } }
+header .brand {
+  --brand-height: 72px;
+}
+footer .brand {
+  --brand-height: 128px;
+}
+@media (max-width: 640px) {
+  header .brand {
+    --brand-height: 64px;
+  }
+  footer .brand {
+    --brand-height: 112px;
+  }
+}
+
+/* Preserve media framing while moving custom inline styles to the stylesheet. */
+.brand-image {
+  width: auto;
+  height: auto;
+  max-height: var(--brand-height, 66px);
+  max-width: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.25));
+}
+.media-frame {
+  object-position: center;
+}
+.media-cover {
+  object-fit: cover;
+}
+.media-contain {
+  object-fit: contain;
+}
+.media-frame[data-position="50-40"] {
+  object-position: 50% 40%;
+}
+.media-frame[data-position="50-65"] {
+  object-position: 50% 65%;
+}
+.media-frame[data-position="45-50"] {
+  object-position: 45% 50%;
+}
+.media-frame[data-position="50-61"] {
+  object-position: 50% 61%;
+}
+.media-frame[data-position="50-67"] {
+  object-position: 50% 67%;
+}
+/* Keep navigation legible even before the cover image has loaded. */
+header:not(.scrolled) {
+  background-color: #063341e6;
+}

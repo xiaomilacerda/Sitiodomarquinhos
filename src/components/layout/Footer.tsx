@@ -20,6 +20,15 @@ export default function Footer() {
               </a>
             ))}
             <a href="#eventos">Eventos</a>
+            <Link href="/parque-aquatico" prefetch={false}>
+              Piscinas e tobogãs
+            </Link>
+            <Link href="/churrasqueiras" prefetch={false}>
+              Churrasqueiras e lazer
+            </Link>
+            <Link href="/ingressos" prefetch={false}>
+              Ingressos e como chegar
+            </Link>
           </nav>
           <div className="socials">
             <a href={site.instagram}>
@@ -39,7 +48,10 @@ export default function Footer() {
           </a>
         </div>
         <div className="foot-base">
-          <span>© {site.name} · Gravataí, RS</span>
+          <span>
+            © {site.name} · {site.streetAddress}, Gravataí, RS ·{" "}
+            <a href="tel:+5551999668727">{site.phone}</a>
+          </span>
           <Pause />
           <Link href="/privacidade">Política de privacidade</Link>
           <AnalyticsPreferences />

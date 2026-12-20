@@ -5,7 +5,7 @@ import Visit from "@/components/sections/Visit";
 import Footer from "@/components/layout/Footer";
 import Header from "@/components/layout/Header";
 import Hero from "@/components/sections/Hero";
-import { jsonLd } from "@/lib/seo";
+import { jsonLd, websiteJsonLd } from "@/lib/seo";
 export default function Page() {
   return (
     <>
@@ -13,6 +13,12 @@ export default function Page() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{
           __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(websiteJsonLd).replace(/</g, "\\u003c"),
         }}
       />
       <Header />

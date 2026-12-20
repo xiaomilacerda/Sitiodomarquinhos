@@ -136,7 +136,16 @@ export default function Consent() {
       }
       return;
     }
-    if (!["/", "/privacidade"].includes(pathname)) return;
+    if (
+      ![
+        "/",
+        "/privacidade",
+        "/parque-aquatico",
+        "/churrasqueiras",
+        "/ingressos",
+      ].includes(pathname)
+    )
+      return;
     if (!lastPage.current) loadAnalytics();
     if (lastPage.current !== pathname) {
       gtag("event", "page_view", {

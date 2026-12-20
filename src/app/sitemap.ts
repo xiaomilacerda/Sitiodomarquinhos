@@ -1,9 +1,9 @@
 import type { MetadataRoute } from "next";
-import { siteUrl } from "@/lib/seo";
+import { indexable, publicPaths, siteUrl } from "@/lib/seo";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  if (!siteUrl) return [];
-  return ["/", "/privacidade"].map((path) => ({
+  if (!siteUrl || !indexable) return [];
+  return publicPaths.map((path) => ({
     url: new URL(path, siteUrl).href,
   }));
 }

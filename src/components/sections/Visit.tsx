@@ -1,3 +1,4 @@
+import Link from "next/link";
 import {
   ArrowUpRight,
   CalendarDays,
@@ -39,6 +40,9 @@ export default function Visit() {
             >
               Comprar ingresso <ArrowUpRight size={19} />
             </Contact>
+            <Link href="/ingressos" className="text-link" prefetch={false}>
+              Horários, endereço e orientações <ArrowUpRight size={18} />
+            </Link>
           </div>
           <div className="faq">
             <details open>
@@ -63,7 +67,7 @@ export default function Visit() {
                 {site.tickets ??
                   "Consulte os valores para adultos e crianças diretamente com a equipe."}{" "}
                 {site.payment ??
-                  "Pergunte sobre as formas de pagamento e se há desconto em dinheiro na data escolhida."}
+                  "Consulte as condições e formas de pagamento para a data da sua visita."}
               </p>
             </details>
             <details>
@@ -124,6 +128,11 @@ export default function Visit() {
             {location?.address ??
               "O Sítio fica em Gravataí, na região metropolitana de Porto Alegre. Antes de pegar a estrada, confirme com a equipe o endereço e a melhor entrada."}
           </p>
+          <p>
+            <a className="text-link" href="tel:+5551999668727">
+              Telefone: {site.phone}
+            </a>
+          </p>
           <Contact
             intent="visit"
             source="localizacao"
@@ -138,7 +147,7 @@ export default function Visit() {
           </Contact>
         </div>
         <div className="map">
-          {location ? (
+          {location?.embed ? (
             <iframe
               title="Localização do Sítio do Marquinhos"
               loading="lazy"
