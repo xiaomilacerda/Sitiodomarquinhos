@@ -6,7 +6,11 @@ export type Media = {
   position?: string;
   mobileSrc?: string;
 };
-export type GalleryItem = Media & { category: string; title: string };
+export type GalleryItem = Media & {
+  category: string;
+  title: string;
+  orientation: "landscape" | "portrait";
+};
 export type Location = { address: string; route: string; embed: string };
 export type Review = {
   text: string;
@@ -16,24 +20,28 @@ export type Review = {
 };
 export type Feature = { title: string; description: string; image: Media };
 
-const summer: Media = {
-  kind: "poster",
-  src: "/images/hero/cartaz-0.webp",
-  alt: "Ilustração de um sol dourado sobre a água azul entre palmeiras.",
-  position: "74% 50%",
-};
-const green: Media = {
-  kind: "poster",
-  src: "/images/hero/cartaz-1.webp",
-  alt: "Ilustração de um tucano de bico amarelo entre folhagens.",
-  position: "79% 50%",
-};
-const dusk: Media = {
-  kind: "poster",
-  src: "/images/hero/cartaz-2.webp",
-  alt: "Ilustração do entardecer em tons de coral e dourado.",
-  position: "74% 50%",
-};
+// Fotografias e frames reais do acervo de dezembro de 2026.
+const photo = (file: string, alt: string, position = "50% 50%"): Media => ({
+  kind: "photo",
+  src: `/images/acervo/${file}.webp`,
+  alt,
+  position,
+});
+
+const galleryPhoto = (
+  file: string,
+  title: string,
+  category: string,
+  alt: string,
+  orientation: GalleryItem["orientation"] = "landscape",
+  position = "50% 50%",
+): GalleryItem => ({
+  ...photo(file, alt, position),
+  title,
+  category,
+  orientation,
+});
+
 const water: Media = {
   kind: "photo",
   src: "/file_000000008830820ea145ea09e3192452.png",
@@ -52,7 +60,7 @@ export const site = {
   city: "Gravataí",
   state: "RS",
   description:
-    "Piscinas para adultos e crianças, churrasqueiras e lazer em família em Gravataí, na região metropolitana de Porto Alegre. Planeje sua visita ao Sítio do Marquinhos.",
+    "Piscinas, tobogãs, churrasqueiras, campo de futebol e lazer em família em Gravataí, na região metropolitana de Porto Alegre. Planeje sua visita ao Sítio do Marquinhos.",
   instagram: "https://www.instagram.com/sitiodomarquinhosgravatai/",
   facebook: "https://www.facebook.com/SitiodoMarquinhos1/",
   mapsSearch:
@@ -63,16 +71,76 @@ export const site = {
   tickets: null as string | null,
   payment: null as string | null,
   pools: "Piscinas para adultos e crianças",
-  slides: null as string | null,
+  slides: "Tobogãs e escorregadores aquáticos completam a diversão.",
   barbecue: "Churrasqueiras",
   nature: null as Feature | null,
-  sports: null as Feature | null,
+  sports: {
+    title: "Um campo inteiro para a diversão.",
+    description:
+      "Reúna os amigos para uma partida de futebol no campo gramado do Sítio, cercado de verde. Uma pausa das piscinas para aproveitar o dia ao ar livre.",
+    image: photo(
+      "lazer-01-campo-de-futebol-vista-aerea",
+      "Campo de futebol gramado com traves e árvores no Sítio do Marquinhos.",
+    ),
+  } as Feature,
+  leisure: [
+    {
+      title: "Espaço infantil",
+      description:
+        "Brinquedos, piscina de bolinhas e cama elástica para os pequenos.",
+      image: photo(
+        "infantil-01-espaco-kids",
+        "Espaço infantil coberto com piscina de bolinhas e cama elástica.",
+      ),
+    },
+    {
+      title: "Vôlei na grama",
+      description: "Uma partida ao ar livre com a família e os amigos.",
+      image: photo(
+        "lazer-04-quadra-de-volei-na-grama",
+        "Quadra de vôlei delimitada no gramado, junto às árvores.",
+      ),
+    },
+    {
+      title: "Sinuca",
+      description: "Um momento de lazer também longe da piscina.",
+      image: photo(
+        "lazer-05-sala-de-sinuca",
+        "Sala coberta com mesas de sinuca.",
+        "50% 67%",
+      ),
+    },
+    {
+      title: "Petiscos",
+      description: "Uma pausa saborosa entre um mergulho e outro.",
+      image: photo(
+        "gastronomia-01-porcao-de-petiscos",
+        "Porção de petiscos servida com limão e acompanhamentos.",
+        "50% 61%",
+      ),
+    },
+  ] as Feature[],
   events: { details: null as string | null },
   reviews: [] as Review[],
   hero: [
-    { kind: "photo", src: "/images/hero/file_00000000151c820eaf7a5fab837543d5.png", alt: "Vista aérea das piscinas e tobogãs do Sítio do Marquinhos.", position: "50% 50%" },
-    { kind: "photo", src: "/images/hero/file_000000000efc820eb51f3a3ec7a8d893.png", alt: "Vista aérea panorâmica do Sítio do Marquinhos em Gravataí.", position: "50% 65%" },
-    { kind: "photo", src: "/images/hero/file_000000000628820eb6a6e6b7c3423a63.png", alt: "Vista aérea frontal da área de lazer do Sítio do Marquinhos.", position: "45% 50%" },
+    {
+      kind: "photo",
+      src: "/images/hero/file_00000000151c820eaf7a5fab837543d5.png",
+      alt: "Vista aérea das piscinas e tobogãs do Sítio do Marquinhos.",
+      position: "50% 50%",
+    },
+    {
+      kind: "photo",
+      src: "/images/hero/file_000000000efc820eb51f3a3ec7a8d893.png",
+      alt: "Vista aérea panorâmica do Sítio do Marquinhos em Gravataí.",
+      position: "50% 65%",
+    },
+    {
+      kind: "photo",
+      src: "/images/hero/file_000000000628820eb6a6e6b7c3423a63.png",
+      alt: "Vista aérea frontal da área de lazer do Sítio do Marquinhos.",
+      position: "45% 50%",
+    },
   ] as [Media, ...Media[]],
   welcome: {
     kind: "photo",
@@ -82,13 +150,160 @@ export const site = {
   } as Media,
   dive: water,
   lunch: picnic,
-  invitation: dusk,
+  invitation: photo(
+    "aerea-02-piscinas-vista-diagonal",
+    "Vista aérea diagonal das três piscinas do parque.",
+    "50% 50%",
+  ),
   gallery: [
-    { ...water, category: "Água", title: "Primeiro mergulho" },
-    { ...green, category: "Natureza", title: "Entre as folhas" },
-    { ...picnic, category: "Encontros", title: "Hora do churrasco" },
-    { ...summer, category: "Água", title: "Reflexos de verão" },
-    { ...dusk, category: "Natureza", title: "Fim de tarde" },
+    galleryPhoto(
+      "aerea-01-tres-piscinas-vista-superior",
+      "As piscinas vistas do alto",
+      "Água",
+      "Vista aérea superior das três piscinas e da área dos tobogãs.",
+    ),
+    galleryPhoto(
+      "piscinas-01-agua-azul-e-tobogas",
+      "Um convite ao mergulho",
+      "Água",
+      "Água azul da piscina com tobogãs ao fundo.",
+      "portrait",
+    ),
+    galleryPhoto(
+      "churrasqueiras-01-espaco-coberto-mesas-e-bancos",
+      "Churrasco com a turma",
+      "Churrasco",
+      "Fileira de mesas e bancos na área coberta de churrasqueiras.",
+    ),
+    galleryPhoto(
+      "churrasqueiras-03-area-verde-com-mesas",
+      "Sombra e natureza",
+      "Natureza",
+      "Mesas de piquenique em meio a árvores e bambus.",
+      "portrait",
+      "50% 65%",
+    ),
+    galleryPhoto(
+      "piscinas-02-toboga-espiral",
+      "Tobogã em espiral",
+      "Água",
+      "Tobogã azul em espiral visto de dentro da piscina.",
+      "portrait",
+    ),
+    galleryPhoto(
+      "infantil-02-piscina-de-bolinhas-e-cama-elastica",
+      "Diversão dos pequenos",
+      "Lazer",
+      "Piscina de bolinhas colorida e cama elástica no espaço infantil.",
+    ),
+    galleryPhoto(
+      "piscinas-12-complexo-aquatico-vista-elevada",
+      "Piscinas e escorregadores",
+      "Água",
+      "Vista elevada das piscinas e dos escorregadores.",
+      "portrait",
+    ),
+    galleryPhoto(
+      "estrutura-01-lojinha-boias-e-acessorios",
+      "Lojinha do sítio",
+      "Estrutura",
+      "Boias coloridas, acessórios e freezer de sorvetes na lojinha.",
+    ),
+    galleryPhoto(
+      "churrasqueiras-04-mesas-em-meio-aos-bambus",
+      "Piquenique entre os bambus",
+      "Natureza",
+      "Mesa e bancos de madeira em uma área arborizada.",
+      "portrait",
+    ),
+    galleryPhoto(
+      "piscinas-06-toboga-largo",
+      "Tobogã largo",
+      "Água",
+      "Tobogã largo azul desembocando na piscina.",
+      "portrait",
+    ),
+    galleryPhoto(
+      "aerea-04-area-de-churrasqueiras-cobertas",
+      "Área de churrasqueiras",
+      "Churrasco",
+      "Vista aérea dos espaços cobertos de churrasco e do gramado central.",
+    ),
+    galleryPhoto(
+      "piscinas-07-cascata-de-agua",
+      "Cascata do tobogã",
+      "Água",
+      "Água caindo do tobogã na piscina.",
+      "portrait",
+    ),
+    galleryPhoto(
+      "estrutura-02-espaco-rustico-de-convivencia",
+      "Espaço de convivência",
+      "Estrutura",
+      "Ambiente coberto com decoração rústica, mesas e bancos.",
+    ),
+    galleryPhoto(
+      "churrasqueiras-02-corredor-de-mesas-cobertas",
+      "Mesas cobertas",
+      "Churrasco",
+      "Corredor coberto com mesas, bancos e churrasqueiras.",
+      "portrait",
+    ),
+    galleryPhoto(
+      "piscinas-04-tobogas-vista-da-agua",
+      "Escorregadores aquáticos",
+      "Água",
+      "Escorregadores e rampas azuis vistos da piscina.",
+      "portrait",
+    ),
+    galleryPhoto(
+      "churrasqueiras-05-piquenique-na-sombra",
+      "Um descanso na sombra",
+      "Natureza",
+      "Mesa de piquenique sombreada diante do gramado.",
+      "portrait",
+    ),
+    galleryPhoto(
+      "lazer-06-mesa-de-sinuca",
+      "Mesa de sinuca",
+      "Lazer",
+      "Mesa de sinuca com luz natural e vista para a área da piscina.",
+      "portrait",
+    ),
+    galleryPhoto(
+      "piscinas-09-vista-do-alto-do-toboga",
+      "Vista do alto do tobogã",
+      "Água",
+      "Vista das piscinas através da cortina de água do tobogã.",
+      "portrait",
+    ),
+    galleryPhoto(
+      "estrutura-03-decoracao-regional-gaucha",
+      "Detalhes da decoração",
+      "Estrutura",
+      "Decoração rústica com a bandeira do Rio Grande do Sul e rodas de madeira.",
+    ),
+    galleryPhoto(
+      "piscinas-11-mergulho-e-respingos",
+      "Diversão na água",
+      "Água",
+      "Respingos de água na piscina após um mergulho.",
+      "portrait",
+    ),
+    galleryPhoto(
+      "churrasqueiras-07-espacos-na-natureza",
+      "Churrasqueiras ao ar livre",
+      "Churrasco",
+      "Churrasqueiras e mesas distribuídas entre árvores e gramado.",
+      "portrait",
+    ),
+    galleryPhoto(
+      "piscinas-08-reflexos-ao-entardecer",
+      "Fim de tarde",
+      "Água",
+      "Reflexos do sol na água da piscina ao entardecer.",
+      "portrait",
+    ),
   ] as GalleryItem[],
   validation: {
     checked: "2026-12-12",
@@ -99,9 +314,7 @@ export const site = {
       "location",
       "tickets",
       "payment",
-      "slides",
       "nature",
-      "sports",
       "events",
       "reviews",
       "media",

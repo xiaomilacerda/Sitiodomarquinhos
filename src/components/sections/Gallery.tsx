@@ -48,7 +48,15 @@ export default function Gallery() {
     if (!rail) return;
     const max = rail.scrollWidth - rail.clientWidth;
     const pos = rail.scrollLeft;
-    const next = pos + step * ((rail.children[0]?.clientWidth || 0) + 20);
+    const first = rail.children[0] as HTMLElement | undefined;
+    const origin = first?.offsetLeft ?? 0;
+    const points = [...rail.children].map(
+      (child) => (child as HTMLElement).offsetLeft - origin,
+    );
+    const next =
+      step === 1
+        ? (points.find((point) => point > pos + 3) ?? max)
+        : ([...points].reverse().find((point) => point < pos - 3) ?? 0);
     rail.scrollTo({
       left:
         step === 1 && pos >= max - 3 ? 0 : step === -1 && pos < 3 ? max : next,
@@ -78,7 +86,7 @@ export default function Gallery() {
               </button>
             ))}
           </div>
-          {items.length > 2 && (
+          {items.length > 1 && (
             <div className="arrow-set">
               <Arrows navigate={slide} />
             </div>
@@ -90,6 +98,7 @@ export default function Gallery() {
           <button
             key={m.src}
             className="tile"
+            data-orientation={m.orientation}
             aria-label={"Ampliar " + m.title}
             onClick={() => {
               setIndex(i);

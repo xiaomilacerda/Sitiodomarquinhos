@@ -545,3 +545,123 @@ body:has(header:not(.scrolled)) .floating {
     padding-inline: 8px;
   }
 }
+
+/* Fotos reais: respeita o formato de cada mídia sem estreitar o campo de futebol. */
+.sports-feature {
+  gap: clamp(24px, 6vw, 90px);
+  padding-block: clamp(74px, 8vw, 138px) clamp(48px, 6vw, 96px);
+}
+.sports-feature .crop {
+  border-radius: 24px;
+  aspect-ratio: 4 / 3;
+}
+.sports-feature .copy h2 {
+  font-size: clamp(38px, 4vw, 70px);
+}
+.leisure-section {
+  padding-bottom: clamp(74px, 8vw, 138px);
+}
+.leisure-section .copy h2 {
+  font-size: clamp(35px, 3.65vw, 62px);
+}
+.leisure-section .copy p {
+  margin-top: 12px;
+}
+.leisure-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(14px, 2vw, 26px);
+  margin-top: 32px;
+}
+.leisure-card {
+  min-width: 0;
+  border: 1px solid #d7e4de;
+  border-radius: 22px;
+  background: #fff;
+  overflow: hidden;
+}
+.leisure-photo {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: #e0eddf;
+}
+.leisure-copy {
+  padding: clamp(15px, 2vw, 24px);
+}
+.leisure-copy h3 {
+  font-weight: 800;
+  font-size: clamp(19px, 1.8vw, 27px);
+  line-height: 1.16;
+  letter-spacing: -0.035em;
+}
+.leisure-copy p {
+  margin-top: 9px;
+  font-size: clamp(14px, 1.08vw, 17px);
+  line-height: 1.5;
+}
+.rail {
+  position: relative;
+  align-items: stretch;
+}
+.rail .tile[data-orientation] {
+  width: auto;
+  height: clamp(300px, 30vw, 480px);
+  aspect-ratio: 4 / 3;
+  max-width: 76vw;
+}
+.rail .tile[data-orientation="portrait"] {
+  aspect-ratio: 4 / 5;
+}
+@media (max-width: 1100px) {
+  .leisure-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 760px) {
+  .sports-feature {
+    padding-block: 62px 44px;
+  }
+  .sports-feature .copy {
+    order: -1;
+  }
+  .sports-feature .crop {
+    border-radius: 18px;
+  }
+  .sports-feature .copy h2 {
+    font-size: clamp(35px, 9vw, 51px);
+  }
+  .leisure-section {
+    padding-bottom: 62px;
+  }
+  .leisure-grid {
+    gap: 12px;
+    margin-top: 24px;
+  }
+  .leisure-card {
+    border-radius: 16px;
+  }
+  .leisure-copy {
+    padding: 13px;
+  }
+  .leisure-copy h3 {
+    font-size: 17px;
+  }
+  .leisure-copy p {
+    font-size: 13px;
+  }
+  .rail .tile[data-orientation] {
+    height: clamp(205px, 63vw, 300px);
+    max-width: 86vw;
+    border-radius: 18px;
+  }
+  .rail .tile span:not(.dev-label) {
+    padding: 42px 14px 14px;
+    font-size: 15px;
+  }
+}
+@media (max-width: 359px) {
+  .leisure-grid {
+    grid-template-columns: 1fr;
+  }
+}

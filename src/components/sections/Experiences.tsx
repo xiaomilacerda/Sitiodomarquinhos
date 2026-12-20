@@ -5,6 +5,7 @@ import {
   MapPin,
   Waves,
   UsersRound,
+  Goal,
 } from "lucide-react";
 import { site } from "@/config/site";
 import MediaFrame from "../ui/MediaFrame";
@@ -141,7 +142,9 @@ export default function Experiences() {
           feature && (
             <section
               key={feature.title}
-              className="wrap split space"
+              className={
+                idx ? "wrap split space sports-feature" : "wrap split space"
+              }
               id={idx ? "esportes" : "natureza"}
             >
               <div className="crop">
@@ -151,12 +154,45 @@ export default function Experiences() {
                 />
               </div>
               <div className="copy">
+                {idx === 1 && (
+                  <div className="eyebrow">
+                    <Goal size={20} /> Campo de futebol gramado
+                  </div>
+                )}
                 <h2>{feature.title}</h2>
                 <p>{feature.description}</p>
               </div>
             </section>
           ),
       )}
+      <section
+        id="mais-lazer"
+        className="leisure-section"
+        aria-labelledby="lazer-heading"
+      >
+        <div className="wrap">
+          <div className="copy">
+            <h2 id="lazer-heading">Muito além das piscinas.</h2>
+            <p>Escolha como aproveitar cada momento do dia em família.</p>
+          </div>
+          <div className="leisure-grid">
+            {site.leisure.map((activity) => (
+              <article key={activity.title} className="leisure-card">
+                <div className="leisure-photo">
+                  <MediaFrame
+                    item={activity.image}
+                    sizes="(max-width: 760px) 44vw, (max-width: 1100px) 44vw, 22vw"
+                  />
+                </div>
+                <div className="leisure-copy">
+                  <h3>{activity.title}</h3>
+                  <p>{activity.description}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
       <section id="eventos" className="bg-sun">
         <div className="wrap">
           <div>

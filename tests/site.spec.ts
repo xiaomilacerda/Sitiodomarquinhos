@@ -98,6 +98,39 @@ test("o menu móvel devolve o foco e navega até a galeria", async ({ page }) =>
   await expect(open).toBeVisible();
 });
 
+test("o acervo real apresenta o campo e as atividades sem alterar a capa", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const field = page.locator("#esportes");
+  await expect(field.getByRole("heading")).toContainText("Um campo inteiro");
+  await expect(field.locator("img")).toHaveCount(1);
+  await expect(field.locator("img")).toHaveAttribute(
+    "alt",
+    /campo de futebol gramado/i,
+  );
+  const leisure = page.locator("#mais-lazer");
+  for (const activity of [
+    "Espaço infantil",
+    "Vôlei na grama",
+    "Sinuca",
+    "Petiscos",
+  ]) {
+    await expect(
+      leisure.getByRole("heading", { name: activity }),
+    ).toBeAttached();
+  }
+  const gallery = page.locator("#galeria");
+  await expect(
+    gallery.getByText("Galeria de fotos", { exact: true }),
+  ).toBeVisible();
+  await expect(gallery.locator(".tile img")).toHaveCount(22);
+  await expect(gallery.locator(".tile img").first()).toHaveAttribute(
+    "src",
+    /acervo/,
+  );
+});
+
 test("a galeria filtra, amplia e aceita setas e Escape", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/#galeria");
