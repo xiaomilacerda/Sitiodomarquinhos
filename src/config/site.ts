@@ -238,9 +238,9 @@ export const site = {
     ),
     galleryPhoto(
       "estrutura-02-espaco-rustico-de-convivencia-organizado",
-      "Palco para show ao vivo",
+      "Espaço de convivência",
       "Estrutura",
-      "Palco para shows ao vivo em ambiente coberto com decoração rústica, equipamentos de som, mesas e bancos.",
+      "Ambiente coberto com decoração rústica, mesas e bancos.",
     ),
     galleryPhoto(
       "churrasqueiras-02-corredor-de-mesas-cobertas",
@@ -278,10 +278,10 @@ export const site = {
       "portrait",
     ),
     galleryPhoto(
-      "estrutura-03-decoracao-regional-gaucha",
-      "Detalhes da decoração",
+      "estrutura-03-palco-show-ao-vivo",
+      "Palco para show ao vivo",
       "Estrutura",
-      "Decoração rústica com a bandeira do Rio Grande do Sul e rodas de madeira.",
+      "Palco com equipamentos de som, decoração rústica e bandeira do Rio Grande do Sul.",
     ),
     galleryPhoto(
       "piscinas-11-mergulho-e-respingos",
