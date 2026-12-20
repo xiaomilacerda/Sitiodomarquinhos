@@ -238,9 +238,9 @@ export const site = {
     ),
     galleryPhoto(
       "estrutura-02-espaco-rustico-de-convivencia-organizado",
-      "Espaço de convivência",
+      "Palco para show ao vivo",
       "Estrutura",
-      "Ambiente coberto com decoração rústica, mesas e bancos.",
+      "Palco para shows ao vivo em ambiente coberto com decoração rústica, equipamentos de som, mesas e bancos.",
     ),
     galleryPhoto(
       "churrasqueiras-02-corredor-de-mesas-cobertas",
