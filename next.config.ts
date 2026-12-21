@@ -3,8 +3,8 @@ const nextConfig: NextConfig = {
   devIndicators: false,
   poweredByHeader: false,
   images: {
-    qualities: [75, 82, 85, 90],
-    deviceSizes: [640, 750, 828, 1080, 1200, 1440, 1600, 1920],
+    // Responsive variants are prepared at build time and served statically.
+    unoptimized: true,
   },
   async headers() {
     return [
