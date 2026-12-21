@@ -86,7 +86,7 @@ export const site = {
     description:
       "Reúna os amigos para uma partida de futebol no campo gramado do Sítio, cercado de verde. Uma pausa das piscinas para aproveitar o dia ao ar livre.",
     image: photo(
-      "lazer-01-campo-de-futebol-vista-aerea",
+      "campo-futebol-gramado-gravatai-linhas",
       "Campo de futebol gramado com traves e árvores no Sítio do Marquinhos.",
     ),
   } as Feature,
